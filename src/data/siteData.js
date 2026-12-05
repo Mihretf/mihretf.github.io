@@ -1,7 +1,16 @@
+import fashionMnistImage from '../assets/project-fashion-mnist.svg'
+import gridWorldImage from '../assets/project-grid-world.svg'
+import topicDiscoveryImage from '../assets/project-topic-discovery.svg'
+import housePriceImage from '../assets/project-house-price.svg'
+import musicGenerationImage from '../assets/project-music-generation.svg'
+import facialDebiasingImage from '../assets/project-facial-debiasing.svg'
+
 export const projects = [
   {
     slug: 'fashion-mnist-reconstruction',
     title: 'Learning from Missing Pixels',
+    image: fashionMnistImage,
+    imageAlt: 'Pixel grid with a masked section being reconstructed',
     summary:
       'A small neural network learns to reconstruct hidden image regions from Fashion-MNIST without using class labels.',
     tagline: 'Self-supervised learning',
@@ -33,6 +42,8 @@ export const projects = [
   {
     slug: 'reinforcement-learning-grid-world',
     title: 'Learning to Navigate',
+    image: gridWorldImage,
+    imageAlt: 'Grid-world route finding its way around obstacles to a goal',
     summary:
       'A Q-learning agent learns to navigate an obstacle-filled grid world through trial, reward, and repeated practice.',
     tagline: 'Q-learning from scratch',
@@ -64,6 +75,8 @@ export const projects = [
   {
     slug: 'document-topic-discovery',
     title: 'Document Topic Discovery',
+    image: topicDiscoveryImage,
+    imageAlt: 'News articles grouped into colored topic clusters',
     summary:
       'An unsupervised learning study that uses TF-IDF and K-Means to explore topic structure in AG News.',
     tagline: 'TF-IDF + K-Means',
@@ -95,6 +108,8 @@ export const projects = [
   {
     slug: 'house-price-regression',
     title: 'House Price Prediction',
+    image: housePriceImage,
+    imageAlt: 'House illustration beside a rising regression line',
     summary:
       'A from-scratch linear regression study of how seven housing features work together to predict prices.',
     tagline: 'Linear regression + gradient descent',
@@ -126,6 +141,8 @@ export const projects = [
   {
     slug: 'lstm-music-generation',
     title: 'LSTM Music Generation',
+    image: musicGenerationImage,
+    imageAlt: 'Musical notes flowing across a staff',
     summary:
       'A character-level LSTM learns patterns in Irish tunes written in ABC notation and generates new notation that can be rendered as audio.',
     tagline: 'Sequence modelling',
@@ -157,6 +174,8 @@ export const projects = [
   {
     slug: 'facial-debiasing-db-vae',
     title: 'Facial Debiasing with a DB-VAE',
+    image: facialDebiasingImage,
+    imageAlt: 'Balanced set of abstract portrait silhouettes',
     summary:
       'A face-detection study comparing a CNN baseline with a DB-VAE that combines classification, reconstruction, and adaptive sampling.',
     tagline: 'Fairness-aware learning',
