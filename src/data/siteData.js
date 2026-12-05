@@ -123,6 +123,70 @@ export const projects = [
       readme: 'https://raw.githubusercontent.com/Mihretf/house-price-regression-from-scratch/main/README.md',
     },
   },
+  {
+    slug: 'lstm-music-generation',
+    title: 'LSTM Music Generation',
+    summary:
+      'A character-level LSTM learns patterns in Irish tunes written in ABC notation and generates new notation that can be rendered as audio.',
+    tagline: 'Sequence modelling',
+    year: '2026',
+    problem:
+      'Can a sequence model learn patterns in written music notation well enough to generate a plausible continuation?',
+    motivation:
+      'I wanted to explore how a language-modeling approach can learn from symbolic music notation and generate new musical sequences.',
+    approach:
+      'I encoded ABC notation as character IDs, trained an embedding-LSTM model to predict the next character, then sampled new notation and converted the generated tunes to audio.',
+    technologies: ['Python', 'TensorFlow', 'LSTM', 'ABC notation'],
+    challenges: [
+      'Generated notation can be locally plausible but structurally imperfect',
+      'The training loss does not measure musical quality or generalization to unseen tunes',
+      'Generation is stochastic, so different runs can produce different notation',
+    ],
+    results: [
+      'The dataset contained 817 tunes and 83 unique characters.',
+      'The model trained for 3,000 iterations with a decreasing training-loss curve.',
+      'Generated output was parsed into five snippets and rendered as audio.',
+    ],
+    learnings:
+      'A character-level model can learn patterns in symbolic music, but falling training loss and playable output are not substitutes for held-out evaluation or a measure of musical quality.',
+    links: {
+      github: 'https://github.com/Mihretf/deep-learning-projects/tree/main/lab1',
+      readme: 'https://raw.githubusercontent.com/Mihretf/deep-learning-projects/main/lab1/README.%20md',
+    },
+  },
+  {
+    slug: 'facial-debiasing-db-vae',
+    title: 'Facial Debiasing with a DB-VAE',
+    summary:
+      'A face-detection study comparing a CNN baseline with a DB-VAE that combines classification, reconstruction, and adaptive sampling.',
+    tagline: 'Fairness-aware learning',
+    year: '2026',
+    problem:
+      'Can a face detector learn a more representative decision boundary when it also learns a latent representation and samples underrepresented examples more often?',
+    motivation:
+      'I wanted to examine how uneven representation in training data can affect model behavior across demographic groups.',
+    approach:
+      'I compared a standard convolutional face classifier with a de-biased variational autoencoder, using classification and reconstruction objectives with adaptive sampling and held-out evaluation.',
+    technologies: ['Python', 'PyTorch', 'CNN', 'Variational autoencoder'],
+    challenges: [
+      'Overall accuracy alone can hide uneven errors across groups',
+      'The image-level split does not guarantee identity-level independence',
+      'The demographic examples are too small to support reliable subgroup fairness claims',
+    ],
+    results: [
+      'The dataset contains 109,914 labeled 64 × 64 RGB face and non-face images.',
+      'The notebook defines held-out metrics including precision, recall, specificity, F1, ROC AUC, and confusion matrices.',
+      'Saved model outputs predate the current held-out split, so the notebook must be rerun before reporting updated performance.',
+    ],
+    learnings:
+      'Fairness claims require careful evaluation design: held-out metrics, sample sizes, and the split protocol all matter, and a small set of group examples is not a fairness certification.',
+    links: {
+      github:
+        'https://github.com/Mihretf/deep-learning-projects/tree/main/lab2/part2_facial_debiasing',
+      readme:
+        'https://raw.githubusercontent.com/Mihretf/deep-learning-projects/main/lab2/part2_facial_debiasing/documentation.md',
+    },
+  },
 ]
 
 export const researchItems = [
