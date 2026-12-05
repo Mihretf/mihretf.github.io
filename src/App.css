@@ -908,17 +908,16 @@ h1 {
 .project-card-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.2 / 1;
   object-fit: cover;
   border-bottom: 1px solid var(--line);
 }
 
 .project-card-content {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 0.65rem;
-  padding: 0.9rem;
+  gap: 0.5rem;
+  padding: 0.75rem;
 }
 
 .card-topline {
@@ -953,7 +952,12 @@ h1 {
   color: var(--text);
 }
 
-.project-card h3,
+.project-card h3 {
+  font-size: 0.96rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
 .article-card h3,
 .list-card h3 {
   font-size: 1rem;
@@ -967,6 +971,16 @@ h1 {
 .contact-panel p {
   margin: 0;
   color: var(--muted);
+}
+
+.project-card p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.article-card p,
+.list-card p,
+.contact-panel p {
   font-size: 0.84rem;
   line-height: 1.6;
 }
@@ -974,16 +988,15 @@ h1 {
 .tech-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: auto;
+  gap: 0.4rem;
 }
 
 .tech-row span {
-  padding: 0.35rem 0.55rem;
+  padding: 0.28rem 0.45rem;
   border-radius: 999px;
   border: 1px solid var(--soft-line);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
 }
 
 .card-links,
