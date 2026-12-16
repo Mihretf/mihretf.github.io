@@ -1,11 +1,20 @@
-import { ArrowRight, BookOpenText, Briefcase, Compass, FlaskConical, GraduationCap, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, Briefcase, Code, GraduationCap, Sparkles, Telescope } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import profileImage from '../assets/profile.jpg'
 import ProjectCard from '../components/ProjectCard'
-import { profile, projects } from '../data/siteData'
+import { milestones, profile, projects } from '../data/siteData'
 import { usePageTitle } from '../hooks/usePageTitle'
 
-// "Hello" in a few languages, scrolling quietly in the research-focus card.
+const milestoneIcons = {
+  graduation: GraduationCap,
+  briefcase: Briefcase,
+  code: Code,
+  research: Telescope,
+  goal: Sparkles,
+}
+
+// "Hello" in a few languages, drifting through the research-focus card.
 const greetings = [
   { text: 'ሰላም', lang: 'am' },
   { text: 'Akkam', lang: 'om' },
@@ -16,14 +25,11 @@ const greetings = [
   { text: 'Hello', lang: 'en' },
 ]
 
-const featuredSlugs = [
-  'facial-debiasing-db-vae',
-  'lstm-music-generation',
-  'document-topic-discovery',
-]
+const featuredSlugs = ['facial-debiasing-db-vae', 'lstm-music-generation', 'document-topic-discovery']
 
 export default function HomePage() {
   usePageTitle(null)
+  const [openMilestone, setOpenMilestone] = useState(null)
   const featured = featuredSlugs
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter(Boolean)
@@ -32,87 +38,120 @@ export default function HomePage() {
     <>
       {/* ------------------------------------------------------------ Hero */}
       <section className="hero section">
-        <div className="hero-copy reveal">
-          <p className="status-pill glass">
-            <span className="status-dot" aria-hidden="true" />
-            Open to research conversations
-          </p>
+        <div className="hero-visual reveal">
+          <div className="portrait-frame">
+            <img
+              src={profileImage}
+              alt="Mihret Fekadu smiling at a desk, lit by a ring light"
+              className="portrait"
+              width="1280"
+              height="720"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
 
-          <p className="hero-kicker">
-            Hi, I&apos;m <strong>Mihret</strong>, but you can call me <strong>{profile.nickname}</strong>.
+        <div className="hero-copy reveal" style={{ '--delay': '100ms' }}>
+          <p className="kicker">
+            Hi there! I&apos;m <strong className="name-highlight">Mihret</strong>, but you can call me{' '}
+            <strong className="nickname-highlight">{profile.nickname}</strong>.
           </p>
 
           <h1 className="hero-title">
-            Building toward <span className="gradient-text">language AI</span>{' '}
-            <em className="serif-accent">that includes everyone.</em>
+            Building toward language AI that <em>includes everyone.</em>
           </h1>
 
           <p className="lede">
-            I&apos;m a junior Computer Science student at Addis Ababa University and work full-time at INSA,
-            across software systems, data pipelines, and machine learning research. My long-term goal is to
-            research large language models for low-resource languages.
+            I&apos;m a junior Computer Science student at Addis Ababa University and a full-time employee at
+            INSA, where I work across software systems, data pipelines, and machine learning research. My
+            long-term goal is to become a researcher in LLMs, with a focus on low-resource languages.
+          </p>
+
+          <p className="hero-belief">
+            I&apos;m a firm believer that studying creation is studying the thoughts of the Creator.
           </p>
 
           <div className="hero-actions">
             <Link to="/projects" className="button button-primary">
               View projects <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link to="/contact" className="button button-glass">
+            <Link to="/contact" className="button button-secondary">
               Get in touch
             </Link>
           </div>
         </div>
-
-        <div className="hero-visual reveal" style={{ '--delay': '120ms' }}>
-          <div className="portrait-frame glass">
-            <img
-              src={profileImage}
-              alt="Mihret Fekadu seated at a desk, smiling"
-              className="portrait"
-              width="880"
-              height="1100"
-              fetchPriority="high"
-            />
-          </div>
-
-          <div className="float-card glass float-card-top">
-            <span className="float-icon icon-blue" aria-hidden="true">
-              <GraduationCap size={16} />
-            </span>
-            <span>
-              <strong>Computer Science</strong>
-              <small>Addis Ababa University</small>
-            </span>
-          </div>
-
-          <div className="float-card glass float-card-bottom">
-            <span className="float-icon icon-violet" aria-hidden="true">
-              <Sparkles size={16} />
-            </span>
-            <span>
-              <strong>LLMs · Low-resource NLP</strong>
-              <small>Research direction</small>
-            </span>
-          </div>
-        </div>
       </section>
 
-      {/* ------------------------------------------------------- At a glance */}
-      <section className="section" aria-labelledby="glance-title">
-        <div className="section-heading reveal">
-          <p className="eyebrow">At a glance</p>
-          <h2 id="glance-title" className="section-title">
-            Curious about how machines learn, <em className="serif-accent">and who they serve.</em>
-          </h2>
+      {/* ------------------------------------------------------ Milestones */}
+      <section className="section" aria-labelledby="milestones-title">
+        <div className="mini-header reveal">
+          <div>
+            <p className="eyebrow">Milestones</p>
+            <h2 id="milestones-title" className="section-title">
+              Where I am, <em className="serif-accent">and where I&apos;m headed.</em>
+            </h2>
+          </div>
+          <p className="mini-header-note">
+            From studying and building today to research and a PhD tomorrow.
+          </p>
         </div>
 
-        <div className="bento">
-          <article className="bento-card bento-focus glass reveal">
-            <span className="bento-icon icon-blue" aria-hidden="true">
-              <FlaskConical size={18} />
-            </span>
-            <p className="bento-label">Research focus</p>
-            <h3>Making large language models useful across languages and communities.</h3>
+        <ol className="roadmap reveal" style={{ '--delay': '80ms' }}>
+          {milestones.map((milestone, index) => {
+            const Icon = milestoneIcons[milestone.icon] ?? Sparkles
+            const isOpen = openMilestone === index
+            const detailsId = `milestone-${index}`
+
+            return (
+              <li
+                key={milestone.title}
+                className={`roadmap-node is-${milestone.status}${isOpen ? ' is-open' : ''}`}
+              >
+                <button
+                  type="button"
+                  className="roadmap-pin"
+                  aria-label={`${milestone.title}: show details`}
+                  aria-expanded={isOpen}
+                  aria-controls={detailsId}
+                  onClick={() => setOpenMilestone(isOpen ? null : index)}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </button>
+                <div className="roadmap-text">
+                  <span className="roadmap-stage">{milestone.stage}</span>
+                  <span className="roadmap-label">{milestone.title}</span>
+                  <span className="roadmap-subtitle">{milestone.subtitle}</span>
+                </div>
+                <div className="roadmap-tooltip" id={detailsId}>
+                  <p>{milestone.description}</p>
+                  {milestone.link ? (
+                    <Link to={milestone.link.href}>
+                      {milestone.link.label} <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
+      {/* -------------------------------------------------- Research focus */}
+      <section className="section" aria-labelledby="focus-title">
+        <div className="focus-card glass reveal">
+          <div className="focus-copy">
+            <p className="eyebrow">Research focus</p>
+            <h2 id="focus-title" className="section-title">
+              Making large language models useful across{' '}
+              <em className="serif-accent">languages and communities.</em>
+            </h2>
+          </div>
+
+          <div className="focus-side">
+            <p>
+              Most of the world&apos;s languages are still under-served by language technology. My goal is to
+              help change that.
+            </p>
             <ul className="chip-row" aria-label="Research interests">
               {profile.researchInterests.map((interest) => (
                 <li key={interest} className="chip chip-soft">
@@ -120,68 +159,24 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="greeting-marquee" aria-hidden="true">
-              <div className="greeting-track">
-                {[...greetings, ...greetings].map((greeting, index) => (
-                  <span key={`${greeting.lang}-${index}`} lang={greeting.lang}>
-                    {greeting.text}
-                  </span>
-                ))}
-              </div>
-            </div>
             <Link to="/research" className="text-link">
               Research notes <ArrowRight size={15} aria-hidden="true" />
             </Link>
-          </article>
+          </div>
 
-          <article className="bento-card bento-stat glass reveal" style={{ '--delay': '60ms' }}>
-            <p className="bento-label">Built from scratch</p>
-            <p className="stat-number gradient-text">{projects.length}</p>
-            <p className="stat-caption">ML projects built from first principles, from regression to VAEs.</p>
-          </article>
-
-          <article className="bento-card bento-now glass reveal" style={{ '--delay': '120ms' }}>
-            <span className="bento-icon icon-teal" aria-hidden="true">
-              <Briefcase size={18} />
-            </span>
-            <p className="bento-label">Currently</p>
-            <ul className="now-list">
-              <li>
-                <strong>Studying</strong>
-                <span>B.Sc. Computer Science, AAU</span>
-              </li>
-              <li>
-                <strong>Working</strong>
-                <span>Systems, data pipelines &amp; ML at INSA</span>
-              </li>
-            </ul>
-          </article>
-
-          <article className="bento-card bento-path glass reveal" style={{ '--delay': '60ms' }}>
-            <span className="bento-icon icon-violet" aria-hidden="true">
-              <Compass size={18} />
-            </span>
-            <p className="bento-label">The path</p>
-            <ol className="path">
-              {profile.path.map((step) => (
-                <li key={step.stage} className="path-step">
-                  <span className="path-stage">{step.stage}</span>
-                  <strong>{step.title}</strong>
-                  <span className="path-detail">{step.detail}</span>
-                </li>
+          <div className="greeting-marquee" aria-hidden="true">
+            <div className="greeting-track">
+              {[...greetings, ...greetings].map((greeting, index) => (
+                <span
+                  key={`${greeting.lang}-${index}`}
+                  lang={greeting.lang}
+                  className={(index % greetings.length) % 2 ? 'tone-blue' : 'tone-gold'}
+                >
+                  {greeting.text}
+                </span>
               ))}
-            </ol>
-          </article>
-
-          <article className="bento-card bento-belief glass reveal" style={{ '--delay': '120ms' }}>
-            <span className="bento-icon icon-pink" aria-hidden="true">
-              <BookOpenText size={18} />
-            </span>
-            <p className="bento-label">What drives me</p>
-            <p className="belief-quote">
-              “Studying creation is studying the thoughts of the Creator.”
-            </p>
-          </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -194,7 +189,7 @@ export default function HomePage() {
               Learning by building, <em className="serif-accent">from scratch.</em>
             </h2>
           </div>
-          <Link to="/projects" className="button button-glass">
+          <Link to="/projects" className="button button-secondary">
             All projects <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
@@ -207,19 +202,17 @@ export default function HomePage() {
       </section>
 
       {/* ---------------------------------------------------------- Closing */}
-      <section className="section">
-        <div className="closing glass reveal">
-          <blockquote>
-            Learn deeply. Build thoughtfully. <em>Hasten his coming.</em>
-          </blockquote>
-          <div className="closing-actions">
-            <Link to="/about" className="button button-glass">
-              More about me
-            </Link>
-            <Link to="/contact" className="button button-primary">
-              Say hello <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+      <section className="section closing reveal">
+        <blockquote>
+          Learn deeply. Build thoughtfully. <em>Hasten his coming.</em>
+        </blockquote>
+        <div className="closing-actions">
+          <Link to="/about" className="button button-secondary">
+            More about me
+          </Link>
+          <Link to="/contact" className="button button-primary">
+            Say hello <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </>

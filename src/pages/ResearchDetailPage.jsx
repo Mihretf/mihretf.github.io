@@ -49,7 +49,7 @@ export default function ResearchDetailPage() {
       </section>
 
       <section className="takeaway glass reveal">
-        <span className="bento-icon icon-violet" aria-hidden="true">
+        <span className="bento-icon icon-gold" aria-hidden="true">
           <Lightbulb size={18} />
         </span>
         <div>

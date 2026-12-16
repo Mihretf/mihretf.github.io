@@ -3,23 +3,25 @@ import { Link } from 'react-router-dom'
 import GitHubIcon from './GitHubIcon'
 
 export default function ProjectCard({ project }) {
+  const detailPath = `/projects/${project.slug}`
+
   return (
     <article className="project-card glass reveal">
-      <Link to={`/projects/${project.slug}`} className="project-media" tabIndex={-1} aria-hidden="true">
-        <img src={project.image} alt="" loading="lazy" />
+      <Link to={detailPath} className="project-media" tabIndex={-1} aria-hidden="true">
+        <img className="theme-dark-only" src={project.image} alt="" loading="lazy" />
+        <img className="theme-light-only" src={project.imageLight} alt="" loading="lazy" />
       </Link>
 
       <div className="project-body">
-        <div className="project-meta">
+        <div className="card-topline">
           <span className="tag">{project.tagline}</span>
-          <span className="project-year">{project.year}</span>
+          <Link to={detailPath} className="card-arrow" aria-label={`View ${project.title}`}>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
 
         <h3>
-          <Link to={`/projects/${project.slug}`} className="project-title-link">
-            {project.title}
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
+          <Link to={detailPath}>{project.title}</Link>
         </h3>
         <p>{project.summary}</p>
 
@@ -31,12 +33,12 @@ export default function ProjectCard({ project }) {
           ))}
         </ul>
 
-        <div className="project-actions">
-          <Link to={`/projects/${project.slug}/readme`} className="text-link">
-            <BookOpen size={15} aria-hidden="true" /> README
+        <div className="card-links">
+          <Link to={`${detailPath}/readme`}>
+            <BookOpen size={15} aria-hidden="true" /> Read README
           </Link>
-          <a href={project.links.github} target="_blank" rel="noreferrer" className="text-link">
-            <GitHubIcon /> Code
+          <a href={project.links.github} target="_blank" rel="noreferrer">
+            <GitHubIcon /> GitHub
           </a>
         </div>
       </div>

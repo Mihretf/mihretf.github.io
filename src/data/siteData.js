@@ -4,10 +4,16 @@ import topicDiscoveryImage from '../assets/project-topic-discovery.svg'
 import housePriceImage from '../assets/project-house-price.svg'
 import musicGenerationImage from '../assets/project-music-generation.svg'
 import facialDebiasingImage from '../assets/project-facial-debiasing.svg'
+import fashionMnistLightImage from '../assets/project-fashion-mnist-light.svg'
+import gridWorldLightImage from '../assets/project-grid-world-light.svg'
+import topicDiscoveryLightImage from '../assets/project-topic-discovery-light.svg'
+import housePriceLightImage from '../assets/project-house-price-light.svg'
+import musicGenerationLightImage from '../assets/project-music-generation-light.svg'
+import facialDebiasingLightImage from '../assets/project-facial-debiasing-light.svg'
 
 export const profile = {
   name: 'Mihret Fekadu',
-  nickname: 'Mercy',
+  nickname: 'mercy',
   role: 'Computer Science student & aspiring ML researcher',
   affiliations: ['Addis Ababa University', 'INSA'],
   location: 'Addis Ababa, Ethiopia',
@@ -24,23 +30,6 @@ export const profile = {
     'Inclusive & fair AI',
     'Representation learning',
   ],
-  path: [
-    {
-      stage: 'Now',
-      title: 'B.Sc. Computer Science',
-      detail: 'Addis Ababa University · working full-time at INSA',
-    },
-    {
-      stage: 'Next',
-      title: 'Undergraduate research',
-      detail: 'Language models and NLP for under-served languages',
-    },
-    {
-      stage: 'Goal',
-      title: 'PhD in ML / NLP',
-      detail: 'Making LLMs useful and inclusive across communities',
-    },
-  ],
 }
 
 export const projects = [
@@ -48,6 +37,7 @@ export const projects = [
     slug: 'fashion-mnist-reconstruction',
     title: 'Learning from Missing Pixels',
     image: fashionMnistImage,
+    imageLight: fashionMnistLightImage,
     imageAlt: 'Pixel grid with a masked section being reconstructed',
     summary:
       'A small neural network learns to reconstruct hidden image regions from Fashion-MNIST without using class labels.',
@@ -81,6 +71,7 @@ export const projects = [
     slug: 'reinforcement-learning-grid-world',
     title: 'Learning to Navigate',
     image: gridWorldImage,
+    imageLight: gridWorldLightImage,
     imageAlt: 'Grid-world route finding its way around obstacles to a goal',
     summary:
       'A Q-learning agent learns to navigate an obstacle-filled grid world through trial, reward, and repeated practice.',
@@ -114,6 +105,7 @@ export const projects = [
     slug: 'document-topic-discovery',
     title: 'Document Topic Discovery',
     image: topicDiscoveryImage,
+    imageLight: topicDiscoveryLightImage,
     imageAlt: 'News articles grouped into colored topic clusters',
     summary:
       'An unsupervised learning study that uses TF-IDF and K-Means to explore topic structure in AG News.',
@@ -147,6 +139,7 @@ export const projects = [
     slug: 'house-price-regression',
     title: 'House Price Prediction',
     image: housePriceImage,
+    imageLight: housePriceLightImage,
     imageAlt: 'House illustration beside a rising regression line',
     summary:
       'A from-scratch linear regression study of how seven housing features work together to predict prices.',
@@ -180,6 +173,7 @@ export const projects = [
     slug: 'lstm-music-generation',
     title: 'LSTM Music Generation',
     image: musicGenerationImage,
+    imageLight: musicGenerationLightImage,
     imageAlt: 'Musical notes flowing across a staff',
     summary:
       'A character-level LSTM learns patterns in Irish tunes written in ABC notation and generates new notation that can be rendered as audio.',
@@ -213,6 +207,7 @@ export const projects = [
     slug: 'facial-debiasing-db-vae',
     title: 'Facial Debiasing with a DB-VAE',
     image: facialDebiasingImage,
+    imageLight: facialDebiasingLightImage,
     imageAlt: 'Balanced set of abstract portrait silhouettes',
     summary:
       'A face-detection study comparing a CNN baseline with a DB-VAE that combines classification, reconstruction, and adaptive sampling.',
@@ -243,6 +238,59 @@ export const projects = [
       readme:
         'https://raw.githubusercontent.com/Mihretf/deep-learning-projects/main/lab2/part2_facial_debiasing/documentation.md',
     },
+  },
+]
+
+// Shown on the home page timeline, left (now) to right (future).
+// status: 'now' renders gold; 'future' renders blue with a dashed ring.
+// icon: one of 'graduation', 'briefcase', 'code', 'research', 'goal'.
+export const milestones = [
+  {
+    stage: 'Studying',
+    status: 'now',
+    icon: 'graduation',
+    title: 'Computer Science',
+    subtitle: 'Addis Ababa University',
+    description:
+      'Junior-year B.Sc. student building foundations in computer science and machine learning.',
+    link: { label: 'About me', href: '/about' },
+  },
+  {
+    stage: 'Working',
+    status: 'now',
+    icon: 'briefcase',
+    title: 'INSA',
+    subtitle: 'Systems, pipelines & ML',
+    description:
+      'Working full-time across software systems, data pipelines, and machine learning research.',
+  },
+  {
+    stage: 'Building',
+    status: 'now',
+    icon: 'code',
+    title: 'ML from scratch',
+    subtitle: `${projects.length} projects so far`,
+    description:
+      'Implementing models by hand, from regression and Q-learning to LSTMs and variational autoencoders.',
+    link: { label: 'See projects', href: '/projects' },
+  },
+  {
+    stage: 'Next',
+    status: 'future',
+    icon: 'research',
+    title: 'Undergraduate research',
+    subtitle: 'Language models & NLP',
+    description: 'Research on language models and NLP for under-served languages.',
+    link: { label: 'Research notes', href: '/research' },
+  },
+  {
+    stage: 'Goal',
+    status: 'future',
+    icon: 'goal',
+    title: 'PhD in ML / NLP',
+    subtitle: 'Inclusive language AI',
+    description: 'Making large language models useful and inclusive across communities.',
+    link: { label: 'Get in touch', href: '/contact' },
   },
 ]
 

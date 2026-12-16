@@ -65,7 +65,7 @@ export default function AboutPage() {
         </div>
 
         <div className="info-card glass reveal" style={{ '--delay': '60ms' }}>
-          <span className="bento-icon icon-teal" aria-hidden="true">
+          <span className="bento-icon icon-blue" aria-hidden="true">
             <Briefcase size={18} />
           </span>
           <h3>Work</h3>
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </div>
 
         <div className="info-card info-card-wide glass reveal">
-          <span className="bento-icon icon-violet" aria-hidden="true">
+          <span className="bento-icon icon-gold" aria-hidden="true">
             <Wrench size={18} />
           </span>
           <h3>Skills</h3>
@@ -98,7 +98,7 @@ export default function AboutPage() {
         </div>
 
         <div className="info-card info-card-wide glass reveal">
-          <span className="bento-icon icon-pink" aria-hidden="true">
+          <span className="bento-icon icon-gold" aria-hidden="true">
             <Heart size={18} />
           </span>
           <h3>Outside of code</h3>

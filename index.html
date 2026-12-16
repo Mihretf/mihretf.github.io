@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
       name="description"
       content="Mihret Fekadu is a Computer Science student at Addis Ababa University working toward research on large language models for low-resource languages."
     />
-    <meta name="theme-color" content="#F7F8FB" />
+    <meta name="theme-color" content="#12161A" />
     <meta property="og:title" content="Mihret Fekadu — Computer Science &amp; ML Research" />
     <meta
       property="og:description"
@@ -17,10 +17,22 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mihretf.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme before the page paints (dark is the default).
+      try {
+        var theme = localStorage.getItem('mihret-theme') === 'light' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = theme
+        if (theme === 'light') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F8F8F6')
+        }
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap"
       rel="stylesheet"
     />
   </head>

@@ -33,13 +33,14 @@ export default function ProjectDetailPage() {
             <Link to={`/projects/${project.slug}/readme`} className="button button-primary">
               <BookOpen size={16} aria-hidden="true" /> Read the README
             </Link>
-            <a href={project.links.github} target="_blank" rel="noreferrer" className="button button-glass">
+            <a href={project.links.github} target="_blank" rel="noreferrer" className="button button-secondary">
               <GitHubIcon size={16} /> View code
             </a>
           </div>
         </div>
         <div className="detail-hero-media glass">
-          <img src={project.image} alt={project.imageAlt} />
+          <img className="theme-dark-only" src={project.image} alt={project.imageAlt} />
+          <img className="theme-light-only" src={project.imageLight} alt={project.imageAlt} />
         </div>
       </header>
 
@@ -84,7 +85,7 @@ export default function ProjectDetailPage() {
       </section>
 
       <section className="takeaway glass reveal">
-        <span className="bento-icon icon-violet" aria-hidden="true">
+        <span className="bento-icon icon-gold" aria-hidden="true">
           <Lightbulb size={18} />
         </span>
         <div>

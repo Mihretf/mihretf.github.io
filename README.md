@@ -12,8 +12,9 @@ All site content lives in [`src/data/siteData.js`](src/data/siteData.js):
 
 | Export | What it controls |
 | --- | --- |
-| `profile` | Name, role, contact links, research interests, and the "path" timeline on the home page |
-| `projects` | Project cards, project detail pages, and the README each one loads from GitHub |
+| `profile` | Name, nickname, role, contact links, and research interests |
+| `projects` | Project cards, project detail pages, and the README each one loads from GitHub. Each project has an `image` (dark theme) and an `imageLight` (light theme) illustration |
+| `milestones` | The milestones timeline on the home page: what is happening now and what comes next |
 | `researchItems` | Research notes on `/research` |
 | `writingItems` | Articles on `/writing` |
 | `personalDetails` | Education, work, skills, and interests on `/about` |
@@ -24,23 +25,24 @@ To change which projects appear on the home page, edit `featuredSlugs` in [`src/
 
 ## Design system
 
-The look is light and calm, with frosted-glass surfaces over a soft colour field, inspired by Apple's interface style.
+The site is dark by default: deep charcoal with warm gold and sky-blue accents, Playfair Display headlines, and softly glowing cards. A light theme is available from the sun/moon button in the navigation bar. The visitor's choice is saved in `localStorage` and applied before the page paints, so there is no flash of the wrong theme.
 
-- **Tokens** (colours, radii, shadows, fonts) are CSS variables in [`src/index.css`](src/index.css).
+- **Tokens** (colours, radii, shadows, fonts) are CSS variables in [`src/index.css`](src/index.css). Shared tokens sit in `:root`, and each theme overrides the rest under `html[data-theme='dark']` and `html[data-theme='light']`.
 - **Component styles** are in [`src/App.css`](src/App.css).
-- **Type**: Inter for UI and headings, with Instrument Serif italics for accents.
+- **Type**: Playfair Display for headlines and accents, Inter for body text and UI.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg` | `#F7F8FB` | Page background |
-| `--ink` | `#1D1D1F` | Primary text |
-| `--muted` | `#6E6E73` | Secondary text |
-| `--blue` | `#0071E3` | Links and primary buttons |
-| `--indigo` | `#5E5CE6` | Accents and numbering |
-| `--violet` | `#BF5AF2` | Gradient end |
-| `--glass` | `rgba(255,255,255,.58)` | Frosted card surface |
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#12161A` | `#F8F8F6` | Page background |
+| `--text` | `#E2E8F0` | `#1A1D24` | Primary text |
+| `--muted` | `#8794A5` | `#6B7685` | Secondary text |
+| `--accent-text` | `#F5A623` | `#A15F00` | Gold accent text (darker in light mode for contrast) |
+| `--accent-2-text` | `#61AFEF` | `#1F6FB2` | Blue accent text |
+| `--card` | `rgba(34,39,49,.76)` | `rgba(255,255,255,.66)` | Card surface |
 
-Elements with the `reveal` class fade in on scroll (see [`src/hooks/useReveal.js`](src/hooks/useReveal.js)). Motion is disabled for visitors who prefer reduced motion.
+The brand colours `--gold` (`#F5A623`), `--peach` (`#E59866`) and `--sky` (`#61AFEF`) are the same in both themes. Primary buttons use the gold-to-peach `--gold-gradient`.
+
+Elements with the `reveal` class fade in on scroll (see [`src/hooks/useReveal.js`](src/hooks/useReveal.js)). Motion is turned off for visitors who prefer reduced motion.
 
 ## Development
 
