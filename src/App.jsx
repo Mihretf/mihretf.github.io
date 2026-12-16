@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
@@ -14,16 +13,9 @@ import ContactPage from './pages/ContactPage'
 import './App.css'
 
 function App() {
-  const theme = 'dark'
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('mihret-theme', theme)
-  }, [])
-
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL || '/'}>
-      <Layout theme={theme} onToggleTheme={() => {}}>
+      <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

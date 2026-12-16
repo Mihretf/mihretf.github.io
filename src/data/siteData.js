@@ -5,6 +5,44 @@ import housePriceImage from '../assets/project-house-price.svg'
 import musicGenerationImage from '../assets/project-music-generation.svg'
 import facialDebiasingImage from '../assets/project-facial-debiasing.svg'
 
+export const profile = {
+  name: 'Mihret Fekadu',
+  nickname: 'Mercy',
+  role: 'Computer Science student & aspiring ML researcher',
+  affiliations: ['Addis Ababa University', 'INSA'],
+  location: 'Addis Ababa, Ethiopia',
+  // Contact links. Leave a value empty ('') to hide it on the site.
+  links: {
+    github: 'https://github.com/Mihretf',
+    linkedin: '',
+    email: '',
+    scholar: '',
+  },
+  researchInterests: [
+    'Large language models',
+    'Low-resource languages',
+    'Inclusive & fair AI',
+    'Representation learning',
+  ],
+  path: [
+    {
+      stage: 'Now',
+      title: 'B.Sc. Computer Science',
+      detail: 'Addis Ababa University · working full-time at INSA',
+    },
+    {
+      stage: 'Next',
+      title: 'Undergraduate research',
+      detail: 'Language models and NLP for under-served languages',
+    },
+    {
+      stage: 'Goal',
+      title: 'PhD in ML / NLP',
+      detail: 'Making LLMs useful and inclusive across communities',
+    },
+  ],
+}
+
 export const projects = [
   {
     slug: 'fashion-mnist-reconstruction',
@@ -288,22 +326,23 @@ export const writingItems = [
 
 export const personalDetails = {
   work: [
-    'Product-minded researcher and builder',
-    'Exploring ML systems, digital product design, and human-centered tools',
-    'Interested in the intersection of thoughtful research and practical implementation',
+    'Full-time at INSA, working across software systems, data pipelines, and machine learning research',
   ],
   education: [
-    'Computer science and applied learning foundations',
-    'Research-led exploration in AI, systems, and human-centered design',
+    'B.Sc. in Computer Science, Addis Ababa University (junior year, in progress)',
+    'Planning to pursue a PhD focused on language models and NLP',
   ],
-  skills: [
-    'Machine learning',
-    'Data analysis',
-    'Product thinking',
-    'UX writing',
-    'Frontend development',
-    'Research synthesis',
-  ],
+  skills: {
+    'Languages & tools': ['Python', 'JavaScript', 'React', 'Git'],
+    'ML & data': ['NumPy', 'Pandas', 'PyTorch', 'TensorFlow', 'Matplotlib'],
+    'Methods built from scratch': [
+      'Gradient descent & regression',
+      'Q-learning',
+      'K-Means & TF-IDF',
+      'LSTMs',
+      'Variational autoencoders',
+    ],
+  },
   interests: [
     'Reading deeply',
     'Designing calm, useful interfaces',

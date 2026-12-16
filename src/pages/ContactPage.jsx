@@ -1,42 +1,93 @@
-import { BriefcaseBusiness, GitBranch, Mail } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, GraduationCap, Mail } from 'lucide-react'
+import GitHubIcon from '../components/GitHubIcon'
 import PageHeader from '../components/PageHeader'
+import { profile } from '../data/siteData'
 
-const contactLinks = [
-  { label: 'GitHub', href: 'https://github.com', icon: GitBranch },
-  { label: 'LinkedIn', href: 'https://linkedin.com', icon: BriefcaseBusiness },
-  { label: 'Email', href: 'mailto:mihret@example.com', icon: Mail },
+const channels = [
+  {
+    key: 'email',
+    label: 'Email',
+    hint: 'Best for research conversations',
+    icon: Mail,
+    toHref: (value) => `mailto:${value}`,
+    display: (value) => value,
+  },
+  {
+    key: 'github',
+    label: 'GitHub',
+    hint: 'Code, notebooks, and READMEs',
+    icon: GitHubIcon,
+    toHref: (value) => value,
+    display: (value) => value.replace(/^https?:\/\//, ''),
+  },
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    hint: 'Professional background',
+    icon: BriefcaseBusiness,
+    toHref: (value) => value,
+    display: (value) => value.replace(/^https?:\/\/(www\.)?/, ''),
+  },
+  {
+    key: 'scholar',
+    label: 'Google Scholar',
+    hint: 'Publications',
+    icon: GraduationCap,
+    toHref: (value) => value,
+    display: () => 'Scholar profile',
+  },
 ]
 
 export default function ContactPage() {
+  const available = channels.filter((channel) => profile.links[channel.key])
+
   return (
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Let’s build something useful."
-        intro="I am open to thoughtful collaborations, research conversations, and product work that values clarity, care, and long-term usefulness."
+        title="Let’s talk research,"
+        accent="or build something useful."
+        intro="I’m open to research collaborations, mentorship, and conversations about machine learning, language technology, and inclusive AI."
       />
 
-      <section className="section contact-layout">
-        <div className="contact-panel">
-          <p>
-            If you are working on a problem that involves ML, thoughtful product design,
-            research, or better ways to help people understand complex systems, I would love to
-            hear about it.
-          </p>
+      <section className="section section-tight contact-layout">
+        <div className="contact-intro glass reveal">
+          <p className="bento-label">Especially interested in</p>
+          <ul className="dot-list">
+            <li>Undergraduate research opportunities in NLP and LLMs</li>
+            <li>Work on language technology for low-resource languages</li>
+            <li>Advice from researchers on the path to a PhD</li>
+          </ul>
+          <p className="contact-location">Based in {profile.location}</p>
+        </div>
 
-          <div className="contact-links" aria-label="Contact links">
-            {contactLinks.map(({ label, href, icon: Icon }) => (
+        <div className="contact-channels">
+          {available.map(({ key, label, hint, icon: Icon, toHref, display }, index) => {
+            const value = profile.links[key]
+            const href = toHref(value)
+            const external = href.startsWith('http')
+
+            return (
               <a
-                key={label}
+                key={key}
                 href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noreferrer' : undefined}
+                className="channel glass reveal"
+                style={{ '--delay': `${index * 60}ms` }}
               >
-                <Icon size={18} />
-                <span>{label}</span>
+                <span className="channel-icon" aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+                <span className="channel-text">
+                  <strong>{label}</strong>
+                  <small>{hint}</small>
+                  <span className="channel-value">{display(value)}</span>
+                </span>
+                <ArrowUpRight size={18} className="channel-arrow" aria-hidden="true" />
               </a>
-            ))}
-          </div>
+            )
+          })}
         </div>
       </section>
     </>

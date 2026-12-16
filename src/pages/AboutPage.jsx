@@ -1,68 +1,112 @@
+import { ArrowRight, Briefcase, GraduationCap, Heart, Wrench } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
-import { personalDetails } from '../data/siteData'
+import { personalDetails, profile } from '../data/siteData'
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About me"
-        title="Curiosity is the foundation of the work."
+        eyebrow="About"
+        title="Curiosity is the foundation"
+        accent="of the work."
         intro="I care about understanding things deeply, building with intention, and helping people make better decisions with tools that feel clear and humane."
       />
 
-      <section className="section split-layout">
-        <div className="content-block">
+      <section className="section about-split">
+        <div className="prose reveal">
           <h2>A little more about me</h2>
           <p>
-            I am someone who enjoys moving between ideas and implementation. My work leans
-            toward machine learning, research, and product thinking, but the common thread is
-            always the same: build something useful, understandable, and worth caring about.
+            I&apos;m a Computer Science student at Addis Ababa University and work full-time at INSA, where I
+            move between software systems, data pipelines, and machine learning research. I enjoy going back
+            and forth between ideas and implementation, and I learn best by building things from first
+            principles.
+          </p>
+          <p>
+            My long-term goal is to become a researcher in large language models, with a focus on
+            low-resource languages, so that AI is more inclusive and useful across communities. After my
+            undergraduate degree, I plan to pursue a PhD in this area.
+          </p>
+          <h2>How I like to work</h2>
+          <p>
+            I believe the best work is usually slow, careful, and humble. Good systems require clear thinking,
+            good questions, and a willingness to keep learning when the first answer is not enough. I try to
+            report what my experiments actually show, including their limits.
           </p>
         </div>
 
-        <div className="content-block">
-          <h2>Learning philosophy</h2>
-          <p>
-            I believe the best work is usually slow, careful, and humble. Good systems require
-            clear thinking, good questions, and a willingness to keep learning when the first
-            answer is not enough.
-          </p>
-        </div>
+        <aside className="research-panel glass reveal" style={{ '--delay': '100ms' }}>
+          <p className="bento-label">Research interests</p>
+          <ul className="interest-list">
+            {profile.researchInterests.map((interest, index) => (
+              <li key={interest}>
+                <span className="interest-index">{String(index + 1).padStart(2, '0')}</span>
+                {interest}
+              </li>
+            ))}
+          </ul>
+          <Link to="/research" className="text-link">
+            Read research notes <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </aside>
       </section>
 
       <section className="section info-grid">
-        <div className="info-panel">
-          <h3>Work</h3>
-          <ul>
-            {personalDetails.work.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="info-panel">
+        <div className="info-card glass reveal">
+          <span className="bento-icon icon-blue" aria-hidden="true">
+            <GraduationCap size={18} />
+          </span>
           <h3>Education</h3>
-          <ul>
+          <ul className="dot-list">
             {personalDetails.education.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
 
-        <div className="info-panel">
-          <h3>Skills</h3>
-          <ul>
-            {personalDetails.skills.map((item) => (
+        <div className="info-card glass reveal" style={{ '--delay': '60ms' }}>
+          <span className="bento-icon icon-teal" aria-hidden="true">
+            <Briefcase size={18} />
+          </span>
+          <h3>Work</h3>
+          <ul className="dot-list">
+            {personalDetails.work.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
 
-        <div className="info-panel">
-          <h3>Interests</h3>
-          <ul>
+        <div className="info-card info-card-wide glass reveal">
+          <span className="bento-icon icon-violet" aria-hidden="true">
+            <Wrench size={18} />
+          </span>
+          <h3>Skills</h3>
+          <div className="skill-groups">
+            {Object.entries(personalDetails.skills).map(([group, items]) => (
+              <div key={group}>
+                <p className="skill-group-title">{group}</p>
+                <ul className="chip-row">
+                  {items.map((item) => (
+                    <li key={item} className="chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="info-card info-card-wide glass reveal">
+          <span className="bento-icon icon-pink" aria-hidden="true">
+            <Heart size={18} />
+          </span>
+          <h3>Outside of code</h3>
+          <ul className="chip-row">
             {personalDetails.interests.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item} className="chip chip-soft">
+                {item}
+              </li>
             ))}
           </ul>
         </div>

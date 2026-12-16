@@ -1,18 +1,49 @@
+import { useMemo, useState } from 'react'
 import PageHeader from '../components/PageHeader'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/siteData'
 
+const filters = [
+  { label: 'All', match: () => true },
+  { label: 'Deep learning', match: (p) => p.technologies.some((t) => /PyTorch|TensorFlow|LSTM|CNN/.test(t)) },
+  {
+    label: 'Classic ML',
+    match: (p) => !p.technologies.some((t) => /PyTorch|TensorFlow|LSTM|CNN/.test(t)),
+  },
+]
+
 export default function ProjectsPage() {
+  const [active, setActive] = useState('All')
+  const visible = useMemo(
+    () => projects.filter(filters.find((f) => f.label === active).match),
+    [active],
+  )
+
   return (
     <>
       <PageHeader
         eyebrow="Projects"
-        title="Selected work and prototypes."
-        intro="A collection of projects shaped by curiosity, careful design, and a practical interest in making complex things clearer."
+        title="Selected work,"
+        accent="built from first principles."
+        intro="Each project implements the core ideas by hand, then asks an honest question: what did the model actually learn, and where does it fall short?"
       />
 
-      <section className="section card-grid project-grid">
-        {projects.map((project) => (
+      <div className="segmented glass reveal" role="group" aria-label="Filter projects">
+        {filters.map((filter) => (
+          <button
+            key={filter.label}
+            type="button"
+            className={active === filter.label ? 'is-active' : ''}
+            aria-pressed={active === filter.label}
+            onClick={() => setActive(filter.label)}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+
+      <section className="section section-tight project-grid" aria-live="polite">
+        {visible.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </section>

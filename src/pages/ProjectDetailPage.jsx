@@ -1,87 +1,108 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, BookOpen, CheckCircle2, Lightbulb, TriangleAlert } from 'lucide-react'
+import GitHubIcon from '../components/GitHubIcon'
+import NotFound from '../components/NotFound'
 import { projects } from '../data/siteData'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 export default function ProjectDetailPage() {
   const { projectName } = useParams()
   const project = projects.find((item) => item.slug === projectName)
+  usePageTitle(project?.title ?? 'Project not found')
 
   if (!project) {
-    return (
-      <section className="section empty-state">
-        <h1>Project not found.</h1>
-        <Link to="/projects">Back to projects</Link>
-      </section>
-    )
+    return <NotFound title="Project not found." backTo="/projects" backLabel="Back to projects" />
   }
 
   return (
-    <article className="section detail-page">
+    <article className="detail">
       <Link className="back-link" to="/projects">
-        <ArrowLeft size={16} />
-        Back to projects
+        <ArrowLeft size={16} aria-hidden="true" />
+        Projects
       </Link>
 
-      <div className="detail-header">
-        <p className="eyebrow">{project.year}</p>
-        <h1>{project.title}</h1>
-        <p className="lede">{project.summary}</p>
-      </div>
+      <header className="detail-hero reveal">
+        <div className="detail-hero-copy">
+          <div className="project-meta">
+            <span className="tag">{project.tagline}</span>
+            <span className="project-year">{project.year}</span>
+          </div>
+          <h1 className="display">{project.title}</h1>
+          <p className="lede">{project.summary}</p>
+          <div className="hero-actions">
+            <Link to={`/projects/${project.slug}/readme`} className="button button-primary">
+              <BookOpen size={16} aria-hidden="true" /> Read the README
+            </Link>
+            <a href={project.links.github} target="_blank" rel="noreferrer" className="button button-glass">
+              <GitHubIcon size={16} /> View code
+            </a>
+          </div>
+        </div>
+        <div className="detail-hero-media glass">
+          <img src={project.image} alt={project.imageAlt} />
+        </div>
+      </header>
 
-      <div className="detail-panel">
-        <div>
-          <h2>Problem</h2>
-          <p>{project.problem}</p>
-        </div>
-        <div>
-          <h2>Motivation</h2>
-          <p>{project.motivation}</p>
-        </div>
-        <div>
-          <h2>Approach</h2>
-          <p>{project.approach}</p>
-        </div>
-      </div>
+      <section className="detail-steps">
+        {[
+          ['Question', project.problem],
+          ['Motivation', project.motivation],
+          ['Approach', project.approach],
+        ].map(([label, text], index) => (
+          <div key={label} className="step-card glass reveal" style={{ '--delay': `${index * 60}ms` }}>
+            <span className="step-number">{String(index + 1).padStart(2, '0')}</span>
+            <h2>{label}</h2>
+            <p>{text}</p>
+          </div>
+        ))}
+      </section>
 
-      <div className="detail-meta-grid">
-        <div className="info-panel">
-          <h3>Technologies</h3>
-          <ul>
-            {project.technologies.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="info-panel">
-          <h3>Challenges</h3>
-          <ul>
-            {project.challenges.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="info-panel">
+      <section className="detail-columns">
+        <div className="info-card glass reveal">
+          <span className="bento-icon icon-green" aria-hidden="true">
+            <CheckCircle2 size={18} />
+          </span>
           <h3>Results</h3>
-          <ul>
+          <ul className="dot-list">
             {project.results.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
-      </div>
 
-      <div className="detail-quote">
-        <p>{project.learnings}</p>
-      </div>
+        <div className="info-card glass reveal" style={{ '--delay': '60ms' }}>
+          <span className="bento-icon icon-orange" aria-hidden="true">
+            <TriangleAlert size={18} />
+          </span>
+          <h3>Challenges &amp; limitations</h3>
+          <ul className="dot-list">
+            {project.challenges.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <div className="detail-links">
-        <Link to={`/projects/${project.slug}/readme`}>Read README</Link>
-        <a href={project.links.github} target="_blank" rel="noreferrer">
-          View repository
-        </a>
-      </div>
+      <section className="takeaway glass reveal">
+        <span className="bento-icon icon-violet" aria-hidden="true">
+          <Lightbulb size={18} />
+        </span>
+        <div>
+          <p className="bento-label">Key takeaway</p>
+          <p className="takeaway-text">{project.learnings}</p>
+        </div>
+      </section>
+
+      <section className="detail-footer reveal">
+        <p className="bento-label">Built with</p>
+        <ul className="chip-row">
+          {project.technologies.map((item) => (
+            <li key={item} className="chip">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
     </article>
   )
 }

@@ -3,16 +3,21 @@ import { Link } from 'react-router-dom'
 
 export default function ArticleCard({ article }) {
   return (
-    <article className="article-card">
-      <span className="meta-label">{article.date}</span>
-      <h3>{article.title}</h3>
-      <p>{article.excerpt}</p>
-      <div className="article-footer">
+    <article className="article-card glass reveal">
+      <div className="article-meta">
+        <time>{article.date}</time>
+        <span aria-hidden="true">·</span>
         <span>{article.readTime}</span>
-        <Link to={`/writing/${article.slug}`}>
-          Read more <ArrowRight size={16} />
-        </Link>
       </div>
+      <h3>
+        <Link to={`/writing/${article.slug}`} className="stretched-link">
+          {article.title}
+        </Link>
+      </h3>
+      <p>{article.excerpt}</p>
+      <span className="card-cta" aria-hidden="true">
+        Read article <ArrowRight size={15} />
+      </span>
     </article>
   )
 }

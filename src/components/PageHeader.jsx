@@ -1,9 +1,21 @@
-export default function PageHeader({ eyebrow, title, intro }) {
+import { usePageTitle } from '../hooks/usePageTitle'
+
+export default function PageHeader({ eyebrow, title, accent, intro, pageTitle }) {
+  usePageTitle(pageTitle ?? eyebrow)
+
   return (
-    <header className="page-intro">
+    <header className="page-header reveal">
       <p className="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      {intro ? <p className="lede page-lede">{intro}</p> : null}
+      <h1 className="display">
+        {title}
+        {accent ? (
+          <>
+            {' '}
+            <em className="serif-accent">{accent}</em>
+          </>
+        ) : null}
+      </h1>
+      {intro ? <p className="lede">{intro}</p> : null}
     </header>
   )
 }
