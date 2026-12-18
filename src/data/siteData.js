@@ -17,7 +17,7 @@ export const profile = {
   name: 'Mihret Fekadu',
   nickname: 'mercy',
   role: 'Computer Science student & aspiring ML researcher',
-  affiliations: ['Addis Ababa University'],
+  affiliations: ['Addis Ababa University', 'INSA'],
   location: 'Addis Ababa, Ethiopia',
   // Contact links. Leave a value empty ('') to hide it on the site.
   links: {
@@ -312,10 +312,9 @@ export const milestones = [
     stage: 'Working',
     status: 'now',
     icon: 'briefcase',
-    title: 'Full-time work',
-    subtitle: 'Systems, pipelines & ML',
-    description:
-      'Working full-time across software systems, data pipelines, and machine learning research.',
+    title: 'INSA',
+    subtitle: 'System developer',
+    description: 'Working full-time as a system developer at INSA.',
   },
   {
     stage: 'Building',
@@ -349,7 +348,7 @@ export const milestones = [
 
 export const personalDetails = {
   work: [
-    'Full-time job working across software systems, data pipelines, and machine learning research',
+    'System developer at INSA (full-time)',
   ],
   education: [
     'B.Sc. in Computer Science, Addis Ababa University (junior year, in progress)',
