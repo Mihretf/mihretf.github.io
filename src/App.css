@@ -2348,3 +2348,153 @@ html[data-theme='light'] .roadmap-pin::after {
     padding: 28px;
   }
 }
+
+/* ==================================================================
+   Lighter & more compact (inspired by robi.work)
+   Same layout and colours; smaller project cards, calmer type,
+   and far fewer bold / uppercase labels.
+================================================================== */
+
+/* ---- Lighter type: medium instead of bold, sentence case labels */
+.brand-name,
+.button,
+.text-link,
+.roadmap-label,
+.roadmap-tooltip a,
+.project-body h3,
+.prose h2,
+.info-card h3,
+.skill-group-title,
+.step-card h2,
+.channel-text strong,
+.footer-name,
+.card-cta {
+  font-weight: 500;
+}
+
+.eyebrow,
+.bento-label,
+.roadmap-stage {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.kicker {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.name-highlight,
+.nickname-highlight {
+  font-weight: 600;
+}
+
+.display,
+.section-title,
+.hero-title {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+.display {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.chip {
+  font-weight: 400;
+}
+
+/* Card / detail taglines: a quiet label instead of a bold uppercase pill */
+.tag {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---- Buttons: a little smaller */
+.button {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+}
+
+/* ---- Project cards: smaller, robi-like sizing */
+.project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.02);
+}
+
+.project-body {
+  gap: 8px;
+  padding: 14px 16px 12px;
+}
+
+.card-arrow {
+  width: 28px;
+  height: 28px;
+}
+
+.card-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.project-body h3 {
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.project-body > p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.project-body .chip {
+  padding: 1px 8px;
+  font-size: 0.7rem;
+}
+
+.project-body .chip-row {
+  gap: 5px;
+}
+
+.card-links {
+  padding-top: 10px;
+}
+
+.card-links a {
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.card-links svg {
+  width: 13px;
+  height: 13px;
+}

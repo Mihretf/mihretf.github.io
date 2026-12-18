@@ -25,7 +25,7 @@ const greetings = [
   { text: 'Hello', lang: 'en' },
 ]
 
-const featuredSlugs = ['facial-debiasing-db-vae', 'lstm-music-generation', 'document-topic-discovery']
+const featuredSlugs = ['research-skills', 'fraud-analytics-lambda', 'facial-debiasing-db-vae', 'lstm-music-generation']
 
 export default function HomePage() {
   usePageTitle(null)
