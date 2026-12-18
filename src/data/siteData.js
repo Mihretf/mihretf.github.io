@@ -345,7 +345,7 @@ export const milestones = [
     subtitle: 'Addis Ababa University',
     description:
       'Junior-year B.Sc. student building foundations in computer science and machine learning.',
-    link: { label: 'About me', href: '/about' },
+    link: { label: 'About me', href: '#about' },
   },
   {
     stage: 'Working',
@@ -363,7 +363,7 @@ export const milestones = [
     subtitle: `${projects.length} projects so far`,
     description:
       'Implementing models by hand, from regression and Q-learning to LSTMs and variational autoencoders.',
-    link: { label: 'See projects', href: '/projects' },
+    link: { label: 'See projects', href: '#work' },
   },
   {
     stage: 'Next',
@@ -381,7 +381,7 @@ export const milestones = [
     title: 'PhD in ML / NLP',
     subtitle: 'Inclusive language AI',
     description: 'Making large language models useful and inclusive across communities.',
-    link: { label: 'Get in touch', href: '/contact' },
+    link: { label: 'Get in touch', href: '#contact' },
   },
 ]
 

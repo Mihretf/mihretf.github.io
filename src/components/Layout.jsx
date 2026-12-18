@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, MoonStar, SunMedium, X } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowLeft, MoonStar, SunMedium } from 'lucide-react'
 import { profile } from '../data/siteData'
 import { useReveal } from '../hooks/useReveal'
-
-const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Contact', href: '/contact' },
-]
 
 const THEME_KEY = 'mihret-theme'
 const THEME_COLORS = { dark: '#12161A', light: '#F8F8F6' }
@@ -19,35 +12,19 @@ const THEME_COLORS = { dark: '#12161A', light: '#F8F8F6' }
 const readTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
 export default function Layout({ children }) {
-  const { pathname } = useLocation()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [lastPath, setLastPath] = useState(pathname)
+  const { pathname, hash } = useLocation()
   const [theme, setTheme] = useState(readTheme)
+  const isHome = pathname === '/'
 
-  // Close the mobile menu whenever the route changes.
-  if (lastPath !== pathname) {
-    setLastPath(pathname)
-    setMenuOpen(false)
-  }
-
+  // On navigation: jump to the #section if there is one, otherwise to the top.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    if (!menuOpen) return undefined
-    const onKey = (event) => event.key === 'Escape' && setMenuOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuOpen])
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) {
+      target.scrollIntoView()
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [pathname, hash])
 
   useReveal(pathname)
 
@@ -75,106 +52,43 @@ export default function Layout({ children }) {
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
 
   return (
-    <div className="app">
-      <div className="aurora" aria-hidden="true">
-        <span className="aurora-blob blob-1" />
-        <span className="aurora-blob blob-2" />
-        <span className="aurora-blob blob-3" />
-        <span className="aurora-blob blob-4" />
-      </div>
-
+    <div className="shell">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
 
-      {menuOpen ? (
-        <button
-          type="button"
-          className="menu-scrim"
-          aria-label="Close menu"
-          tabIndex={-1}
-          onClick={() => setMenuOpen(false)}
-        />
-      ) : null}
-
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-open' : ''}`}>
-        <div className="nav-bar">
-          <Link to="/" className="brand" aria-label="Mihret Fekadu, home">
-            <span className="brand-mark" aria-hidden="true">
-              MF
-            </span>
-            <span className="brand-name">{profile.name}</span>
+      <div className="topbar">
+        {isHome ? (
+          <span />
+        ) : (
+          <Link to="/" className="topbar-home">
+            <ArrowLeft size={14} aria-hidden="true" /> {profile.name}
           </Link>
+        )}
+        <button type="button" className="icon-button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+          {theme === 'dark' ? <SunMedium size={15} /> : <MoonStar size={15} />}
+        </button>
+      </div>
 
-          <div className="nav-right">
-            <nav className="nav-links" aria-label="Main navigation">
-              {navItems.map((item) => (
-                <NavLink key={item.href} to={item.href} end={item.href === '/'}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-
-            <button
-              type="button"
-              className="icon-button theme-toggle"
-              onClick={toggleTheme}
-              aria-label={themeLabel}
-              title={themeLabel}
-            >
-              {theme === 'dark' ? <SunMedium size={17} /> : <MoonStar size={17} />}
-            </button>
-
-            <button
-              type="button"
-              className="icon-button menu-toggle"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? <X size={19} /> : <Menu size={19} />}
-            </button>
-          </div>
-        </div>
-
-        <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <NavLink key={item.href} to={item.href} end={item.href === '/'} tabIndex={menuOpen ? 0 : -1}>
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-      </header>
-
-      <main id="main" className="page">
-        {children}
-      </main>
+      <main id="main">{children}</main>
 
       <footer className="site-footer">
-        <div className="footer-inner">
-          <div>
-            <p className="footer-name">{profile.name}</p>
-            <p className="footer-note">
-              {profile.role} · {profile.location}
-            </p>
-          </div>
-          <nav className="footer-links" aria-label="Footer">
-            {navItems.slice(1).map((item) => (
-              <Link key={item.href} to={item.href}>
-                {item.label}
-              </Link>
-            ))}
-            {profile.links.github ? (
-              <a href={profile.links.github} target="_blank" rel="noreferrer">
-                GitHub
-              </a>
-            ) : null}
-          </nav>
-        </div>
-        <p className="footer-copy">
-          © {new Date().getFullYear()} {profile.name}. Learn deeply. Build thoughtfully.
+        <p>
+          © {new Date().getFullYear()} {profile.name} · {profile.location}
         </p>
+        <nav aria-label="Footer">
+          {profile.links.github ? (
+            <a href={profile.links.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          ) : null}
+          {profile.links.linkedin ? (
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          ) : null}
+          {profile.links.email ? <a href={`mailto:${profile.links.email}`}>Email</a> : null}
+        </nav>
       </footer>
     </div>
   )
