@@ -1,5 +1,4 @@
 import researchSkillsImage from '../assets/project-research-skills.svg'
-import transactionPipelineImage from '../assets/project-transaction-pipeline.svg'
 import fashionMnistImage from '../assets/project-fashion-mnist.svg'
 import gridWorldImage from '../assets/project-grid-world.svg'
 import topicDiscoveryImage from '../assets/project-topic-discovery.svg'
@@ -7,7 +6,6 @@ import housePriceImage from '../assets/project-house-price.svg'
 import musicGenerationImage from '../assets/project-music-generation.svg'
 import facialDebiasingImage from '../assets/project-facial-debiasing.svg'
 import researchSkillsLightImage from '../assets/project-research-skills-light.svg'
-import transactionPipelineLightImage from '../assets/project-transaction-pipeline-light.svg'
 import fashionMnistLightImage from '../assets/project-fashion-mnist-light.svg'
 import gridWorldLightImage from '../assets/project-grid-world-light.svg'
 import topicDiscoveryLightImage from '../assets/project-topic-discovery-light.svg'
@@ -19,7 +17,7 @@ export const profile = {
   name: 'Mihret Fekadu',
   nickname: 'mercy',
   role: 'Computer Science student & aspiring ML researcher',
-  affiliations: ['Addis Ababa University', 'INSA'],
+  affiliations: ['Addis Ababa University'],
   location: 'Addis Ababa, Ethiopia',
   // Contact links. Leave a value empty ('') to hide it on the site.
   links: {
@@ -39,7 +37,7 @@ export const profile = {
   ],
 }
 
-// category: 'research', 'deep-learning', 'classic-ml' or 'engineering' (used by the Projects filter).
+// category: 'research', 'deep-learning' or 'classic-ml' (used by the Projects filter).
 // links: leave out github/readme for work that has no public repository.
 export const projects = [
   {
@@ -78,38 +76,6 @@ export const projects = [
       github: 'https://github.com/Mihretf/research-skill-library',
       readme: 'https://raw.githubusercontent.com/Mihretf/research-skill-library/main/README.md',
     },
-  },
-  {
-    slug: 'financial-transaction-pipeline',
-    category: 'engineering',
-    title: 'Large-scale financial transaction pipeline (INSA)',
-    image: transactionPipelineImage,
-    imageLight: transactionPipelineLightImage,
-    imageAlt: 'Several data sources flowing into a database, then into a checked ledger',
-    summary:
-      'Loading and verifying national-scale transfer data for a national financial-transaction monitoring system, with correctness checks built into the pipeline.',
-    tagline: 'Data engineering at scale',
-    year: '2026',
-    problem:
-      'How do you load a full year of national-scale transfer data quickly, and prove that nothing was lost or changed on the way?',
-    motivation:
-      'In a monitoring system, a fast load is only useful if every number can be trusted, so the correctness checks had to be part of the pipeline rather than an afterthought.',
-    approach:
-      'I worked on the loading pipeline for a national financial-transaction monitoring system. For a multi-institution loader, I tested correctness by planting known problems in the data and checking that each one was caught, then confirmed the result with an exact independent recount.',
-    technologies: ['Python', 'TimescaleDB/PostgreSQL', 'Kafka', 'Docker'],
-    challenges: [
-      'Speed and correctness pull against each other at billion-row scale',
-      'Proving a load is complete needs a check that is independent of the loader itself',
-      'This is work for INSA, so the code and data are not public',
-    ],
-    results: [
-      'Loaded a full year of 1.36 billion transfers in about half the previous time, with every month’s money totals matching.',
-      'The multi-institution loader passed 68 of 68 planted-problem checks and an exact independent recount.',
-      'The loader was scaled to 50 million rows in testing.',
-    ],
-    learnings:
-      'At this scale, a fast pipeline is only finished when an independent check agrees with it exactly.',
-    links: {},
   },
   {
     slug: 'fashion-mnist-reconstruction',
@@ -346,7 +312,7 @@ export const milestones = [
     stage: 'Working',
     status: 'now',
     icon: 'briefcase',
-    title: 'INSA',
+    title: 'Full-time work',
     subtitle: 'Systems, pipelines & ML',
     description:
       'Working full-time across software systems, data pipelines, and machine learning research.',
@@ -383,7 +349,7 @@ export const milestones = [
 
 export const personalDetails = {
   work: [
-    'Full-time at INSA, working across software systems, data pipelines, and machine learning research',
+    'Full-time job working across software systems, data pipelines, and machine learning research',
   ],
   education: [
     'B.Sc. in Computer Science, Addis Ababa University (junior year, in progress)',

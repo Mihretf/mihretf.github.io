@@ -17,8 +17,8 @@ export default function AboutPage() {
         <div className="prose reveal">
           <h2>A little more about me</h2>
           <p>
-            I&apos;m a Computer Science student at Addis Ababa University and work full-time at INSA, where I
-            move between software systems, data pipelines, and machine learning research. I enjoy going back
+            I&apos;m a Computer Science student at Addis Ababa University and work full-time, moving
+            between software systems, data pipelines, and machine learning research. I enjoy going back
             and forth between ideas and implementation, and I learn best by building things from first
             principles.
           </p>

@@ -9,7 +9,6 @@ const filters = [
   { label: 'Research', match: (p) => p.category === 'research' },
   { label: 'Deep learning', match: (p) => p.category === 'deep-learning' },
   { label: 'Classic ML', match: (p) => p.category === 'classic-ml' },
-  { label: 'Engineering', match: (p) => p.category === 'engineering' },
 ]
 
 export default function ProjectsPage() {

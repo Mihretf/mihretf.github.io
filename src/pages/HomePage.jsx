@@ -62,8 +62,8 @@ export default function HomePage() {
           </h1>
 
           <p className="lede">
-            I&apos;m a junior Computer Science student at Addis Ababa University and a full-time employee at
-            INSA, where I work across software systems, data pipelines, and machine learning research. My
+            I&apos;m a junior Computer Science student at Addis Ababa University and work full-time
+            across software systems, data pipelines, and machine learning research. My
             long-term goal is to become a researcher in LLMs, with a focus on low-resource languages.
           </p>
 
