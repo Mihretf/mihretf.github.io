@@ -24,10 +24,8 @@ export const profile = {
   // Contact links. Leave a value empty ('') to hide it on the site.
   links: {
     github: 'https://github.com/Mihretf',
-    // TODO(Mihret): add your LinkedIn profile URL, e.g. 'https://www.linkedin.com/in/your-handle/'
-    linkedin: '',
-    // TODO(Mihret): add your email address, e.g. 'you@example.com' (the Contact page adds "mailto:")
-    email: '',
+    linkedin: 'https://www.linkedin.com/in/mihret-fekadu-1203b8294/',
+    email: 'mihretworku94@gmail.com',
     scholar: '',
   },
   researchInterests: [
