@@ -1,4 +1,5 @@
 import researchSkillsImage from '../assets/project-research-skills.svg'
+import fraudLambdaImage from '../assets/project-fraud-lambda.svg'
 import fashionMnistImage from '../assets/project-fashion-mnist.svg'
 import gridWorldImage from '../assets/project-grid-world.svg'
 import topicDiscoveryImage from '../assets/project-topic-discovery.svg'
@@ -6,6 +7,7 @@ import housePriceImage from '../assets/project-house-price.svg'
 import musicGenerationImage from '../assets/project-music-generation.svg'
 import facialDebiasingImage from '../assets/project-facial-debiasing.svg'
 import researchSkillsLightImage from '../assets/project-research-skills-light.svg'
+import fraudLambdaLightImage from '../assets/project-fraud-lambda-light.svg'
 import fashionMnistLightImage from '../assets/project-fashion-mnist-light.svg'
 import gridWorldLightImage from '../assets/project-grid-world-light.svg'
 import topicDiscoveryLightImage from '../assets/project-topic-discovery-light.svg'
@@ -37,7 +39,7 @@ export const profile = {
   ],
 }
 
-// category: 'research', 'deep-learning' or 'classic-ml' (used by the Projects filter).
+// category: 'research', 'engineering', 'deep-learning' or 'classic-ml' (used by the Projects filter).
 // links: leave out github/readme for work that has no public repository.
 export const projects = [
   {
@@ -75,6 +77,43 @@ export const projects = [
     links: {
       github: 'https://github.com/Mihretf/research-skill-library',
       readme: 'https://raw.githubusercontent.com/Mihretf/research-skill-library/main/README.md',
+    },
+  },
+  {
+    slug: 'fraud-analytics-lambda',
+    category: 'engineering',
+    title: 'Real-time + batch fraud analytics',
+    image: fraudLambdaImage,
+    imageLight: fraudLambdaLightImage,
+    imageAlt: 'One event stream splitting into a fast path and a batch storage path, both feeding a dashboard',
+    summary:
+      'A practice Lambda architecture on simulated transactions: Kafka events flow through a Spark streaming layer and a Spark batch layer, and a FastAPI service merges both into a React dashboard.',
+    tagline: 'Lambda architecture practice',
+    year: '2025',
+    problem:
+      'How do the pieces of a streaming data system fit together end to end, and how do you combine fast, approximate results with slower, complete ones?',
+    motivation:
+      'I wanted hands-on experience with the full stack behind real-time analytics, from event producers to a dashboard, rather than learning each tool on its own.',
+    approach:
+      'Five simulated producers publish transaction events to Kafka. A Spark Structured Streaming job forwards live events to a FastAPI service and writes every event to HDFS as Parquet. A Spark batch job aggregates spend per user, and FastAPI serves both the live and batch views to a React dashboard. Everything runs in Docker on Windows.',
+    technologies: ['Python', 'Kafka', 'Spark', 'HDFS', 'FastAPI', 'React', 'Docker'],
+    challenges: [
+      'The speed layer forwards every transaction as a fraud alert; the over-$500 rule described in the README is not applied there',
+      'The dashboard’s “fraud rate” is the alert count divided by 100, not a real rate',
+      'The “daily” velocity check sums each user’s spend over all time rather than per day',
+      'The speed layer loads a Kafka connector built for Spark 3.5 while the requirements ask for PySpark 4.1, so the versions may not match',
+      'Data is simulated, the fraud rules are simple thresholds, and there are no automated tests',
+    ],
+    results: [
+      'Built the full flow: five producers, Kafka, a streaming layer, Parquet storage in HDFS, a batch aggregation job, a FastAPI serving layer and a React dashboard.',
+      'Streaming writes keep separate checkpoints for all events and for flagged events, so each output can recover independently.',
+      'Solved the Windows and Docker networking problems between Spark, HDFS and the DataNode (driver host binding, DataNode addressing, HDFS user permissions) and documented each fix.',
+    ],
+    learnings:
+      'Wiring a streaming system together is only half the work: each layer needs its own checks, because a pipeline can run end to end and still report the wrong numbers.',
+    links: {
+      github: 'https://github.com/Mihretf/data-pipeline',
+      readme: 'https://raw.githubusercontent.com/Mihretf/data-pipeline/main/README.md',
     },
   },
   {
