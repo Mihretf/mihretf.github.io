@@ -13,10 +13,8 @@ All site content lives in [`src/data/siteData.js`](src/data/siteData.js):
 | Export | What it controls |
 | --- | --- |
 | `profile` | Name, nickname, role, contact links, and research interests |
-| `projects` | Project cards, project detail pages, and the README each one loads from GitHub. Each project has an `image` (dark theme) and an `imageLight` (light theme) illustration |
+| `projects` | Project cards, project detail pages, and the README each one loads from GitHub. Each project has an `image` (dark theme) and an `imageLight` (light theme) illustration, and a `category` (`research`, `deep-learning`, `classic-ml` or `engineering`) for the Projects filter. Projects without a public repository leave out `links.github` and `links.readme`, and their buttons are hidden |
 | `milestones` | The milestones timeline on the home page: what is happening now and what comes next |
-| `researchItems` | Research notes on `/research` |
-| `writingItems` | Articles on `/writing` |
 | `personalDetails` | Education, work, skills, and interests on `/about` |
 
 Contact links in `profile.links` that are left empty (`''`) are hidden automatically, so add your email or LinkedIn URL there to show them on the Contact page.

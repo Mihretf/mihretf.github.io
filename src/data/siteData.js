@@ -1,9 +1,13 @@
+import researchSkillsImage from '../assets/project-research-skills.svg'
+import transactionPipelineImage from '../assets/project-transaction-pipeline.svg'
 import fashionMnistImage from '../assets/project-fashion-mnist.svg'
 import gridWorldImage from '../assets/project-grid-world.svg'
 import topicDiscoveryImage from '../assets/project-topic-discovery.svg'
 import housePriceImage from '../assets/project-house-price.svg'
 import musicGenerationImage from '../assets/project-music-generation.svg'
 import facialDebiasingImage from '../assets/project-facial-debiasing.svg'
+import researchSkillsLightImage from '../assets/project-research-skills-light.svg'
+import transactionPipelineLightImage from '../assets/project-transaction-pipeline-light.svg'
 import fashionMnistLightImage from '../assets/project-fashion-mnist-light.svg'
 import gridWorldLightImage from '../assets/project-grid-world-light.svg'
 import topicDiscoveryLightImage from '../assets/project-topic-discovery-light.svg'
@@ -20,11 +24,16 @@ export const profile = {
   // Contact links. Leave a value empty ('') to hide it on the site.
   links: {
     github: 'https://github.com/Mihretf',
+    // TODO(Mihret): add your LinkedIn profile URL, e.g. 'https://www.linkedin.com/in/your-handle/'
     linkedin: '',
+    // TODO(Mihret): add your email address, e.g. 'you@example.com' (the Contact page adds "mailto:")
     email: '',
     scholar: '',
   },
   researchInterests: [
+    'Random-matrix theory',
+    'Anomaly detection',
+    'AI research agents',
     'Large language models',
     'Low-resource languages',
     'Inclusive & fair AI',
@@ -32,9 +41,81 @@ export const profile = {
   ],
 }
 
+// category: 'research', 'deep-learning', 'classic-ml' or 'engineering' (used by the Projects filter).
+// links: leave out github/readme for work that has no public repository.
 export const projects = [
   {
+    slug: 'research-skills',
+    category: 'research',
+    title: 'Where random-matrix theory breaks: anomaly detection as an AI-agent skill',
+    image: researchSkillsImage,
+    imageLight: researchSkillsLightImage,
+    imageAlt: 'Eigenvalue histogram under a Marchenko–Pastur curve, with one outlier past the noise edge',
+    summary:
+      'Testing where an SVD anomaly detector must fail according to random-matrix theory, then packaging it as a Claude Code skill and measuring whether an AI agent does better with it.',
+    tagline: 'Random-matrix theory + AI agents',
+    year: '2026',
+    problem:
+      'When can a hidden anomaly be found in high-dimensional data, and when is it mathematically impossible? And does turning the answer into an agent skill actually make an AI agent better at the task?',
+    motivation:
+      'In high dimensions, pure noise also produces large singular values, so a direction that looks important may be chance. Random-matrix theory says exactly where that line sits, which makes it a precise test for my own detectors and for an AI agent using them.',
+    approach:
+      'I planted anomalies in synthetic data and compared an SVD detector built on the Marchenko–Pastur noise edge, a row-length baseline and a group-similarity detector against the theoretical threshold. I then wrapped the detector as a Claude Code skill, ran the same tasks with and without it, and tested the detectors on real ADBench datasets.',
+    technologies: ['Python', 'NumPy', 'PyTorch', 'Claude Code'],
+    challenges: [
+      'Most experiments use synthetic Gaussian data with one kind of anomaly',
+      'The agent evaluation is small: five tasks, with a single run of unaided Claude per task',
+      'The group detector needs the anomaly count; choosing it without labels picked the right size on only one of three real datasets',
+      'The noise edge has no safety margin, so pure noise occasionally triggers a false alarm',
+    ],
+    results: [
+      'The Marchenko–Pastur theory predicted the SVD detector would break at anomaly strength ~5.95, and the measured break matched after I found and fixed a bug in my own noise estimator.',
+      'In the agent-skill evaluation, v1 of the skill lost to unaided Claude on 2 of 5 tasks. I traced why: v2 fixed the edge case (0 → 19 of 20 anomalies found) but still trails on independent anomalies (4 vs 8 found).',
+      'A group-similarity detector (truncated power method) catches anomalies about 1.4 strength units before SVD on synthetic data.',
+      'On real ADBench data, an isolation-based group score reached precision@m of 0.99 / 1.00 / 0.87 (optdigits / musk / fraud), but only when given the true anomaly count. Guessing the count 2× too high failed on all three.',
+    ],
+    learnings:
+      'Theory tells you where a method has to fail, and planted anomalies tell you whether your code actually reaches that limit. Measuring the agent with and without the skill showed that a skill can make an agent worse until its edge cases are handled.',
+    links: {
+      github: 'https://github.com/Mihretf/research-skill-library',
+      readme: 'https://raw.githubusercontent.com/Mihretf/research-skill-library/main/README.md',
+    },
+  },
+  {
+    slug: 'financial-transaction-pipeline',
+    category: 'engineering',
+    title: 'Large-scale financial transaction pipeline (INSA)',
+    image: transactionPipelineImage,
+    imageLight: transactionPipelineLightImage,
+    imageAlt: 'Several data sources flowing into a database, then into a checked ledger',
+    summary:
+      'Loading and verifying national-scale transfer data for a national financial-transaction monitoring system, with correctness checks built into the pipeline.',
+    tagline: 'Data engineering at scale',
+    year: '2026',
+    problem:
+      'How do you load a full year of national-scale transfer data quickly, and prove that nothing was lost or changed on the way?',
+    motivation:
+      'In a monitoring system, a fast load is only useful if every number can be trusted, so the correctness checks had to be part of the pipeline rather than an afterthought.',
+    approach:
+      'I worked on the loading pipeline for a national financial-transaction monitoring system. For a multi-institution loader, I tested correctness by planting known problems in the data and checking that each one was caught, then confirmed the result with an exact independent recount.',
+    technologies: ['Python', 'TimescaleDB/PostgreSQL', 'Kafka', 'Docker'],
+    challenges: [
+      'Speed and correctness pull against each other at billion-row scale',
+      'Proving a load is complete needs a check that is independent of the loader itself',
+      'This is work for INSA, so the code and data are not public',
+    ],
+    results: [
+      'Loaded a full year of 1.36 billion transfers in about half the previous time, with every month’s money totals matching.',
+      'The multi-institution loader passed 68 of 68 planted-problem checks and an exact independent recount.',
+      'The loader was scaled to 50 million rows in testing.',
+    ],
+    learnings:
+      'At this scale, a fast pipeline is only finished when an independent check agrees with it exactly.',
+    links: {},
+  },
+  {
     slug: 'fashion-mnist-reconstruction',
+    category: 'classic-ml',
     title: 'Learning from Missing Pixels',
     image: fashionMnistImage,
     imageLight: fashionMnistLightImage,
@@ -54,11 +135,13 @@ export const projects = [
       'Reconstructing larger hidden regions with less visual context',
       'Pixel-level error can favor blurry average predictions',
       'The experiments do not test the learned features on a separate classification task',
+      'Learning rate too low (0.001); lr 0.05 reaches a test MSE of ~0.10',
     ],
     results: [
       'Training loss decreased from 0.490365 to 0.169963 over 20 epochs.',
       'Test reconstruction error increased as the mask grew from 8x8 to 16x16 pixels.',
       'The model produced plausible reconstructions without training on class labels.',
+      'The model (test MSE ~0.15–0.16) does not yet beat a constant-mean baseline (~0.13).',
     ],
     learnings:
       'The model learned statistical relationships between pixels, not human-readable clothing categories. Larger missing regions made reconstruction less reliable.',
@@ -69,6 +152,7 @@ export const projects = [
   },
   {
     slug: 'reinforcement-learning-grid-world',
+    category: 'classic-ml',
     title: 'Learning to Navigate',
     image: gridWorldImage,
     imageLight: gridWorldLightImage,
@@ -103,6 +187,7 @@ export const projects = [
   },
   {
     slug: 'document-topic-discovery',
+    category: 'classic-ml',
     title: 'Document Topic Discovery',
     image: topicDiscoveryImage,
     imageLight: topicDiscoveryLightImage,
@@ -137,6 +222,7 @@ export const projects = [
   },
   {
     slug: 'house-price-regression',
+    category: 'classic-ml',
     title: 'House Price Prediction',
     image: housePriceImage,
     imageLight: housePriceLightImage,
@@ -154,16 +240,17 @@ export const projects = [
     technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
     challenges: [
       'Features use different scales, so weights are not directly comparable',
-      'Choosing a learning rate that converges on the dataset',
+      'Unscaled features forced a tiny learning rate, so gradient descent stopped well short of the optimum',
       'Testing regularization without confusing smaller weights with better predictions',
     ],
     results: [
+      'Gradient descent did not fully converge on the unscaled features: it reached a test RMSE of about 33,147, while the closed-form solution reaches about 10,246.',
       'Using all seven features reduced test RMSE from about 40,425 to about 33,147 compared with the single-feature model.',
       'A very strong L2 penalty increased test error in the recorded comparison.',
       'The dataset contained 1,000 records and had no missing or duplicate rows.',
     ],
     learnings:
-      'Features that look weak individually can still help in combination; stronger regularization is not automatically better.',
+      'Features that look weak individually can still help in combination, and a falling loss curve is not proof of convergence: comparing against the closed-form solution showed how far gradient descent still had to go.',
     links: {
       github: 'https://github.com/Mihretf/house-price-regression-from-scratch',
       readme: 'https://raw.githubusercontent.com/Mihretf/house-price-regression-from-scratch/main/README.md',
@@ -171,13 +258,14 @@ export const projects = [
   },
   {
     slug: 'lstm-music-generation',
+    category: 'deep-learning',
     title: 'LSTM Music Generation',
     image: musicGenerationImage,
     imageLight: musicGenerationLightImage,
     imageAlt: 'Musical notes flowing across a staff',
     summary:
       'A character-level LSTM learns patterns in Irish tunes written in ABC notation and generates new notation that can be rendered as audio.',
-    tagline: 'Sequence modelling',
+    tagline: 'MIT 6.S191 coursework (extended)',
     year: '2026',
     problem:
       'Can a sequence model learn patterns in written music notation well enough to generate a plausible continuation?',
@@ -205,13 +293,14 @@ export const projects = [
   },
   {
     slug: 'facial-debiasing-db-vae',
+    category: 'deep-learning',
     title: 'Facial Debiasing with a DB-VAE',
     image: facialDebiasingImage,
     imageLight: facialDebiasingLightImage,
     imageAlt: 'Balanced set of abstract portrait silhouettes',
     summary:
       'A face-detection study comparing a CNN baseline with a DB-VAE that combines classification, reconstruction, and adaptive sampling.',
-    tagline: 'Fairness-aware learning',
+    tagline: 'MIT 6.S191 coursework (extended)',
     year: '2026',
     problem:
       'Can a face detector learn a more representative decision boundary when it also learns a latent representation and samples underrepresented examples more often?',
@@ -281,7 +370,7 @@ export const milestones = [
     title: 'Undergraduate research',
     subtitle: 'Language models & NLP',
     description: 'Research on language models and NLP for under-served languages.',
-    link: { label: 'Research notes', href: '/research' },
+    link: { label: 'Current research project', href: '/projects/research-skills' },
   },
   {
     stage: 'Goal',
@@ -291,84 +380,6 @@ export const milestones = [
     subtitle: 'Inclusive language AI',
     description: 'Making large language models useful and inclusive across communities.',
     link: { label: 'Get in touch', href: '/contact' },
-  },
-]
-
-export const researchItems = [
-  {
-    slug: 'human-centered-ml-interpretability',
-    title: 'Human-centered ML interpretability',
-    summary:
-      'A research-oriented inquiry into why many explanations are technically correct but not practically useful.',
-    meta: 'Research note • 2026',
-    question:
-      'How do we make model explanations genuinely helpful to people who have to make decisions with them?',
-    experiment:
-      'I compared explanation styles across decision contexts and examined how different forms of transparency affect trust, comprehension, and action.',
-    observations: [
-      'Simple explanations often outperform dense ones when users are making quick decisions.',
-      'Users respond best to contextual explanations that connect model output to real-world constraints.',
-      'Trust increases when uncertainty is communicated honestly.',
-    ],
-    conclusions:
-      'Interpretability should be designed around decision quality, not just model explainability for its own sake.',
-  },
-  {
-    slug: 'language-models-and-learning',
-    title: 'Language models and learning systems',
-    summary:
-      'An exploration of how AI tools can strengthen human understanding rather than replace it.',
-    meta: 'Experiment • 2025',
-    question:
-      'When do AI-guided systems support deeper learning, and when do they simply accelerate surface-level performance?',
-    experiment:
-      'I explored feedback loops and scaffolding patterns in AI-assisted learning workflows, comparing clarity and retention over repeated tasks.',
-    observations: [
-      'Instructional structure matters as much as model quality.',
-      'Better explanations lead to better transfer when learners are asked to reflect, not just answer.',
-      'The presence of a conversational model can raise confidence without raising understanding.',
-    ],
-    conclusions:
-      'AI works best in learning contexts when it supports reasoning, not just completion.',
-  },
-]
-
-export const writingItems = [
-  {
-    slug: 'what-good-technical-judgment-looks-like',
-    title: 'What good technical judgment looks like',
-    date: 'Apr 14, 2026',
-    readTime: '6 min read',
-    excerpt: 'On depth, constraint, and the difference between cleverness and care.',
-    body: [
-      'Technical work is often described as a matter of speed, volume, or cleverness. In practice, the most useful work usually comes from judgment.',
-      'Good judgment means knowing when to simplify, when to investigate, and when to say no. It means understanding tradeoffs deeply enough to make the right decision for the people affected by the system.',
-      'The goal is not to produce the smartest-looking answer. It is to produce the most thoughtful one.',
-    ],
-  },
-  {
-    slug: 'designing-ai-tools-that-respect-human-attention',
-    title: 'Designing AI tools that respect human attention',
-    date: 'Feb 09, 2026',
-    readTime: '4 min read',
-    excerpt: 'A note on building systems that are useful without becoming noisy or performative.',
-    body: [
-      'A tool can be capable and still feel exhausting. The difference is often not in what it can do, but in how it chooses to present itself.',
-      'When systems are designed without respect for attention, they become a stream of interruptions: a new suggestion every few seconds, a demand for action every time a model responds.',
-      'Thoughtful tools create clarity. They help people decide where to focus, not just how quickly they can act.',
-    ],
-  },
-  {
-    slug: 'why-curiosity-is-a-better-engineering-requirement-than-speed',
-    title: 'Why curiosity is a better engineering requirement than speed',
-    date: 'Nov 28, 2025',
-    readTime: '5 min read',
-    excerpt: 'A small argument for learning slowly, intentionally, and in public.',
-    body: [
-      'Speed is useful. It helps teams move. But speed without curiosity often produces fragile systems and unexamined assumptions.',
-      'Curiosity creates the conditions for deeper understanding. It asks why something works, what it does not solve, and what happens at the edge cases.',
-      'The best work comes from people who are willing to slow down enough to understand the problem before attempting to optimize it.',
-    ],
   },
 ]
 

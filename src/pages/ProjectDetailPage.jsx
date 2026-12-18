@@ -29,14 +29,20 @@ export default function ProjectDetailPage() {
           </div>
           <h1 className="display">{project.title}</h1>
           <p className="lede">{project.summary}</p>
-          <div className="hero-actions">
-            <Link to={`/projects/${project.slug}/readme`} className="button button-primary">
-              <BookOpen size={16} aria-hidden="true" /> Read the README
-            </Link>
-            <a href={project.links.github} target="_blank" rel="noreferrer" className="button button-secondary">
-              <GitHubIcon size={16} /> View code
-            </a>
-          </div>
+          {project.links.readme || project.links.github ? (
+            <div className="hero-actions">
+              {project.links.readme ? (
+                <Link to={`/projects/${project.slug}/readme`} className="button button-primary">
+                  <BookOpen size={16} aria-hidden="true" /> Read the README
+                </Link>
+              ) : null}
+              {project.links.github ? (
+                <a href={project.links.github} target="_blank" rel="noreferrer" className="button button-secondary">
+                  <GitHubIcon size={16} /> View code
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         <div className="detail-hero-media glass">
           <img className="theme-dark-only" src={project.image} alt={project.imageAlt} />

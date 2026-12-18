@@ -33,14 +33,20 @@ export default function ProjectCard({ project }) {
           ))}
         </ul>
 
-        <div className="card-links">
-          <Link to={`${detailPath}/readme`}>
-            <BookOpen size={15} aria-hidden="true" /> Read README
-          </Link>
-          <a href={project.links.github} target="_blank" rel="noreferrer">
-            <GitHubIcon /> GitHub
-          </a>
-        </div>
+        {project.links.readme || project.links.github ? (
+          <div className="card-links">
+            {project.links.readme ? (
+              <Link to={`${detailPath}/readme`}>
+                <BookOpen size={15} aria-hidden="true" /> Read README
+              </Link>
+            ) : null}
+            {project.links.github ? (
+              <a href={project.links.github} target="_blank" rel="noreferrer">
+                <GitHubIcon /> GitHub
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </article>
   )

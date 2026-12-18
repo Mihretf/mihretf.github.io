@@ -159,8 +159,8 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link to="/research" className="text-link">
-              Research notes <ArrowRight size={15} aria-hidden="true" />
+            <Link to="/projects/research-skills" className="text-link">
+              Current research project <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
 

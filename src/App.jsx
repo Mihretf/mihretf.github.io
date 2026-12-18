@@ -5,10 +5,6 @@ import AboutPage from './pages/AboutPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
 import ProjectReadmePage from './pages/ProjectReadmePage'
-import ResearchPage from './pages/ResearchPage'
-import ResearchDetailPage from './pages/ResearchDetailPage'
-import WritingPage from './pages/WritingPage'
-import ArticleDetailPage from './pages/ArticleDetailPage'
 import ContactPage from './pages/ContactPage'
 import './App.css'
 
@@ -22,10 +18,6 @@ function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:projectName/readme" element={<ProjectReadmePage />} />
           <Route path="/projects/:projectName" element={<ProjectDetailPage />} />
-          <Route path="/research" element={<ResearchPage />} />
-          <Route path="/research/:researchProjectName" element={<ResearchDetailPage />} />
-          <Route path="/writing" element={<WritingPage />} />
-          <Route path="/writing/:articleName" element={<ArticleDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

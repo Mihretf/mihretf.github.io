@@ -62,9 +62,11 @@ export default function ProjectReadmePage() {
       <header className="readme-header reveal">
         <p className="eyebrow">Project README</p>
         <h1 className="display">{project.title}</h1>
-        <a href={project.links.github} target="_blank" rel="noreferrer" className="text-link">
-          View repository on GitHub <ExternalLink size={14} aria-hidden="true" />
-        </a>
+        {project.links.github ? (
+          <a href={project.links.github} target="_blank" rel="noreferrer" className="text-link">
+            View repository on GitHub <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        ) : null}
       </header>
 
       <div className="readme glass">

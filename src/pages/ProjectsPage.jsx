@@ -3,13 +3,13 @@ import PageHeader from '../components/PageHeader'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/siteData'
 
+// Each project's `category` is set in src/data/siteData.js.
 const filters = [
   { label: 'All', match: () => true },
-  { label: 'Deep learning', match: (p) => p.technologies.some((t) => /PyTorch|TensorFlow|LSTM|CNN/.test(t)) },
-  {
-    label: 'Classic ML',
-    match: (p) => !p.technologies.some((t) => /PyTorch|TensorFlow|LSTM|CNN/.test(t)),
-  },
+  { label: 'Research', match: (p) => p.category === 'research' },
+  { label: 'Deep learning', match: (p) => p.category === 'deep-learning' },
+  { label: 'Classic ML', match: (p) => p.category === 'classic-ml' },
+  { label: 'Engineering', match: (p) => p.category === 'engineering' },
 ]
 
 export default function ProjectsPage() {

@@ -45,8 +45,8 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <Link to="/research" className="text-link">
-            Read research notes <ArrowRight size={15} aria-hidden="true" />
+          <Link to="/projects/research-skills" className="text-link">
+            See my current research <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </aside>
       </section>
