@@ -13,21 +13,21 @@ All site content lives in [`src/data/siteData.js`](src/data/siteData.js):
 | Export | What it controls |
 | --- | --- |
 | `profile` | Name, nickname, role, contact links, and research interests |
-| `projects` | The project rows on the home page (in list order), each project's detail page, and the README it loads from GitHub. Each project has an `image` (dark theme) and an `imageLight` (light theme) illustration, plus a `category` label that is not currently shown. Projects without a public repository leave out `links.github` and `links.readme`, and their buttons are hidden |
+| `projects` | Project cards, project detail pages, and the README each one loads from GitHub. Each project has an `image` (dark theme) and an `imageLight` (light theme) illustration, and a `category` (`research`, `engineering`, `deep-learning` or `classic-ml`) for the Projects filter. Projects without a public repository leave out `links.github` and `links.readme`, and their buttons are hidden |
 | `milestones` | The milestones timeline on the home page: what is happening now and what comes next |
-| `personalDetails` | Education, work, skills, and interests in the About section |
+| `personalDetails` | Education, work, skills, and interests on `/about` |
 
-Contact links in `profile.links` that are left empty (`''`) are hidden automatically, in the header and footer.
+Contact links in `profile.links` that are left empty (`''`) are hidden automatically, so add your email or LinkedIn URL there to show them on the Contact page.
 
-The site is a single page ([`src/pages/HomePage.jsx`](src/pages/HomePage.jsx)) plus a detail page and a README page for each project. Old links to `/about`, `/projects` and `/contact` redirect to the matching section of the home page.
+To change which projects appear on the home page, edit `featuredSlugs` in [`src/pages/HomePage.jsx`](src/pages/HomePage.jsx).
 
 ## Design system
 
-The layout is one calm 800px column with small, muted type, inspired by robi.work. It is dark by default (deep charcoal), with warm gold and sky blue used only as accents: the name underlines, the milestones line, the main button and hover states. A light theme is available from the sun/moon button at the top right. The visitor's choice is saved in `localStorage` and applied before the page paints, so there is no flash of the wrong theme.
+The site is dark by default: deep charcoal with warm gold and sky-blue accents, Playfair Display headlines, and softly glowing cards. A light theme is available from the sun/moon button in the navigation bar. The visitor's choice is saved in `localStorage` and applied before the page paints, so there is no flash of the wrong theme.
 
 - **Tokens** (colours, radii, shadows, fonts) are CSS variables in [`src/index.css`](src/index.css). Shared tokens sit in `:root`, and each theme overrides the rest under `html[data-theme='dark']` and `html[data-theme='light']`.
 - **Component styles** are in [`src/App.css`](src/App.css).
-- **Type**: Playfair Display for the name, titles and quotes, Inter (15px base) for everything else.
+- **Type**: Playfair Display for headlines and accents, Inter for body text and UI.
 
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |

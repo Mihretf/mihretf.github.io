@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowLeft, ExternalLink } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link, useParams } from 'react-router-dom'
@@ -49,26 +49,27 @@ export default function ProjectReadmePage() {
   const isLoading = Boolean(project?.links.readme) && currentResult === null
 
   if (!project) {
-    return <NotFound title="Project not found." />
+    return <NotFound title="Project not found." backTo="/projects" backLabel="Back to projects" />
   }
 
   return (
     <article className="detail">
-      <header className="detail-head">
-        <p className="project-meta">
-          README · <Link to={`/projects/${project.slug}`}>back to project overview</Link>
-        </p>
-        <h1 className="detail-title">{project.title}</h1>
+      <Link className="back-link" to={`/projects/${project.slug}`}>
+        <ArrowLeft size={16} aria-hidden="true" />
+        {project.title}
+      </Link>
+
+      <header className="readme-header reveal">
+        <p className="eyebrow">Project README</p>
+        <h1 className="display">{project.title}</h1>
         {project.links.github ? (
-          <div className="small-buttons">
-            <a href={project.links.github} target="_blank" rel="noreferrer" className="small-button">
-              View on GitHub <ExternalLink size={12} aria-hidden="true" />
-            </a>
-          </div>
+          <a href={project.links.github} target="_blank" rel="noreferrer" className="text-link">
+            View repository on GitHub <ExternalLink size={14} aria-hidden="true" />
+          </a>
         ) : null}
       </header>
 
-      <div className="readme">
+      <div className="readme glass">
         {isLoading ? (
           <div className="skeleton" role="status" aria-label="Loading README">
             <span />

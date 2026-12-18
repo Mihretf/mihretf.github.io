@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { BookOpen } from 'lucide-react'
+import { ArrowLeft, BookOpen, CheckCircle2, Lightbulb, TriangleAlert } from 'lucide-react'
 import GitHubIcon from '../components/GitHubIcon'
 import NotFound from '../components/NotFound'
 import { projects } from '../data/siteData'
@@ -11,88 +11,105 @@ export default function ProjectDetailPage() {
   usePageTitle(project?.title ?? 'Project not found')
 
   if (!project) {
-    return <NotFound title="Project not found." />
+    return <NotFound title="Project not found." backTo="/projects" backLabel="Back to projects" />
   }
 
   return (
     <article className="detail">
-      <header className="detail-head">
-        <p className="project-meta">
-          {project.tagline} · {project.year}
-        </p>
-        <h1 className="detail-title">{project.title}</h1>
-        <p className="detail-summary">{project.summary}</p>
+      <Link className="back-link" to="/projects">
+        <ArrowLeft size={16} aria-hidden="true" />
+        Projects
+      </Link>
 
-        {project.links.readme || project.links.github ? (
-          <div className="small-buttons">
-            {project.links.readme ? (
-              <Link to={`/projects/${project.slug}/readme`} className="small-button is-bright">
-                <BookOpen size={13} aria-hidden="true" /> Read the README
-              </Link>
-            ) : null}
-            {project.links.github ? (
-              <a href={project.links.github} target="_blank" rel="noreferrer" className="small-button">
-                <GitHubIcon size={13} /> Source
-              </a>
-            ) : null}
+      <header className="detail-hero reveal">
+        <div className="detail-hero-copy">
+          <div className="project-meta">
+            <span className="tag">{project.tagline}</span>
+            <span className="project-year">{project.year}</span>
           </div>
-        ) : null}
+          <h1 className="display">{project.title}</h1>
+          <p className="lede">{project.summary}</p>
+          {project.links.readme || project.links.github ? (
+            <div className="hero-actions">
+              {project.links.readme ? (
+                <Link to={`/projects/${project.slug}/readme`} className="button button-primary">
+                  <BookOpen size={16} aria-hidden="true" /> Read the README
+                </Link>
+              ) : null}
+              {project.links.github ? (
+                <a href={project.links.github} target="_blank" rel="noreferrer" className="button button-secondary">
+                  <GitHubIcon size={16} /> View code
+                </a>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+        <div className="detail-hero-media glass">
+          <img className="theme-dark-only" src={project.image} alt={project.imageAlt} />
+          <img className="theme-light-only" src={project.imageLight} alt={project.imageAlt} />
+        </div>
       </header>
 
-      <figure className="detail-figure">
-        <img className="theme-dark-only" src={project.image} alt={project.imageAlt} />
-        <img className="theme-light-only" src={project.imageLight} alt={project.imageAlt} />
-      </figure>
+      <section className="detail-steps">
+        {[
+          ['Question', project.problem],
+          ['Motivation', project.motivation],
+          ['Approach', project.approach],
+        ].map(([label, text], index) => (
+          <div key={label} className="step-card glass reveal" style={{ '--delay': `${index * 60}ms` }}>
+            <span className="step-number">{String(index + 1).padStart(2, '0')}</span>
+            <h2>{label}</h2>
+            <p>{text}</p>
+          </div>
+        ))}
+      </section>
 
-      <dl className="facts detail-facts">
-        <div>
-          <dt>Question</dt>
-          <dd>{project.problem}</dd>
+      <section className="detail-columns">
+        <div className="info-card glass reveal">
+          <span className="bento-icon icon-green" aria-hidden="true">
+            <CheckCircle2 size={18} />
+          </span>
+          <h3>Results</h3>
+          <ul className="dot-list">
+            {project.results.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
-        <div>
-          <dt>Motivation</dt>
-          <dd>{project.motivation}</dd>
-        </div>
-        <div>
-          <dt>Approach</dt>
-          <dd>{project.approach}</dd>
-        </div>
-        <div>
-          <dt>Results</dt>
-          <dd>
-            <ul className="plain-list">
-              {project.results.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt>Limitations</dt>
-          <dd>
-            <ul className="plain-list">
-              {project.challenges.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt>Built with</dt>
-          <dd>
-            <ul className="tags">
-              {project.technologies.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      </dl>
 
-      <blockquote className="takeaway">
-        <span>Key takeaway</span>
-        {project.learnings}
-      </blockquote>
+        <div className="info-card glass reveal" style={{ '--delay': '60ms' }}>
+          <span className="bento-icon icon-orange" aria-hidden="true">
+            <TriangleAlert size={18} />
+          </span>
+          <h3>Challenges &amp; limitations</h3>
+          <ul className="dot-list">
+            {project.challenges.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="takeaway glass reveal">
+        <span className="bento-icon icon-gold" aria-hidden="true">
+          <Lightbulb size={18} />
+        </span>
+        <div>
+          <p className="bento-label">Key takeaway</p>
+          <p className="takeaway-text">{project.learnings}</p>
+        </div>
+      </section>
+
+      <section className="detail-footer reveal">
+        <p className="bento-label">Built with</p>
+        <ul className="chip-row">
+          {project.technologies.map((item) => (
+            <li key={item} className="chip">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
     </article>
   )
 }
